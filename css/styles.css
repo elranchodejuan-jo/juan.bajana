@@ -224,7 +224,7 @@ html:not(.js) .site-header { position: static; }
 .project-group__heading h3 { font-size: 1.125rem; color: var(--color-text); }
 .project-group__heading p { font-size: 0.875rem; margin-top: var(--space-2); }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
-.project-grid--collaborations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-card { display: flex; flex-direction: column; min-width: 0; border: var(--border); border-radius: var(--radius-panel); background: var(--color-surface); padding: var(--space-5); }
 .project-card__title { display: flex; align-items: center; gap: var(--space-3); font: 500 1.0625rem/1.5 var(--font-mono); padding-bottom: var(--space-4); border-bottom: var(--border); }
 .project-card__title .icon { color: var(--color-cyan); }
@@ -234,6 +234,8 @@ html:not(.js) .site-header { position: static; }
 .project-link { display: inline-flex; align-items: center; gap: var(--space-2); align-self: flex-start; min-height: 44px; margin-top: var(--space-3); color: var(--color-blue); font: 400 0.75rem/1.5 var(--font-mono); text-decoration: underline; text-underline-offset: 4px; }
 .project-link:hover { color: var(--color-cyan); }
 .project-link .icon { width: 16px; height: 16px; }
+.project-links { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+.project-links .project-link { align-self: auto; }
 
 .ecosystem-panel { border-left: 2px solid var(--color-blue); padding-left: var(--space-7); }
 .ecosystem-panel h2, .ecosystem-panel p { max-width: 760px; }
@@ -248,7 +250,10 @@ html:not(.js) .site-header { position: static; }
 .gallery-item > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); min-height: 180px; padding: var(--space-5); background: var(--color-bg); border: 1px dashed var(--color-border); border-radius: var(--radius-sm); text-align: center; color: var(--color-muted); font: 400 0.8125rem/1.6 var(--font-mono); }
 .gallery-item .icon { width: 28px; height: 28px; color: var(--color-blue); }
 .gallery-item figcaption { color: var(--color-muted); font-size: 0.8125rem; margin-top: var(--space-3); }
-.timeline-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.gallery-item > a { display: block; border: var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--color-bg); transition: border-color var(--duration-fast); }
+.gallery-item > a:is(:hover, :focus-visible) { border-color: var(--color-cyan); }
+.gallery-item img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; }
+.timeline-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
 .timeline-list li { border-left: var(--border); padding-left: var(--space-5); }
 .timeline-list span { color: var(--color-blue); font: 500 0.9375rem/1.6 var(--font-mono); }
 .timeline-list p { margin-top: var(--space-3); font-size: 0.875rem; }
@@ -261,6 +266,8 @@ html:not(.js) .site-header { position: static; }
 .contact-links span { display: block; color: var(--color-muted); font: 400 0.75rem/1.6 var(--font-mono); margin-bottom: var(--space-2); }
 .contact-links a { color: var(--color-blue); font-size: 0.875rem; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; }
 .contact-links a:hover { color: var(--color-cyan); }
+.icon--brand { fill: currentColor; stroke: none; }
+.footer-social { display: inline-flex; align-items: center; gap: var(--space-2); }
 .site-footer { border-top: var(--border); padding-top: var(--space-7); background: linear-gradient(120deg, var(--color-surface), var(--color-bg)); }
 .site-footer__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-6); padding-bottom: var(--space-7); }
 .site-footer__identity, .site-footer__column { min-width: 0; }
