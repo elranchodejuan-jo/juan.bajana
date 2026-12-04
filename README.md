@@ -5,11 +5,12 @@ Mi pagina personal profesional como estudiante de Medicina Veterinaria y creador
 ## Proyecto
 
 Sitio personal de Juan José Bajaña Chuno para presentar su perfil como estudiante,
-misión, visión, historia y cinco iniciativas de desarrollo digital.
+misión, visión, historia y siete iniciativas de desarrollo digital.
 
 Proyectos personales:
 
 - Suite Vet
+- Raciones VetJB (formulador libre de raciones)
 - Cartilla Digital
 - Ecosistema CATTLE
 
@@ -17,6 +18,7 @@ Colaboraciones institucionales y profesionales:
 
 - SIPA UTMACH
 - CEDIVETS (vista previa del sitio web y catálogo)
+- SERVET DDT MVZ (tienda en línea y punto de venta PERSEO SMART POS)
 
 Estas colaboraciones son aportes de desarrollo digital a iniciativas de sus
 organizaciones; no se presentan como productos propios ni atribuyen cargos.
@@ -27,6 +29,7 @@ organizaciones; no se presentan como productos propios ni atribuyen cargos.
 - `css/styles.css`: estilos, variables CSS, responsive design y animaciones.
 - `js/main.js`: menu movil, estado del header, scroll activo y revelado de secciones.
 - `assets/juan-bajana-perro.jpeg`: foto principal usada en el hero.
+- `assets/galeria/`: capturas WebP (960 × 600) de los proyectos publicados.
 
 ## Como abrir
 
@@ -47,9 +50,11 @@ Veterinaria. No requiere instalación de dependencias ni compilación.
 - Inter (400, 600, 700) y JetBrains Mono (400, 500) se sirven como dos archivos
   WOFF2 variables con caracteres latinos, incluidos los acentos del español.
   Proceden de Google Fonts; sus licencias OFL están en `assets/fonts/`.
-- `assets/icons.svg` contiene solo los 18 iconos utilizados de Lucide Static
+- `assets/icons.svg` contiene solo los iconos utilizados de Lucide Static
   1.51.0, con sus trazados originales. La licencia se incluye en
   `assets/LUCIDE-LICENSE.txt`. No se carga una biblioteca de iconos en JavaScript.
+  El símbolo `instagram` es el glifo de Simple Icons 16.39.0 (CC0 1.0; la marca
+  pertenece a Meta) y se pinta con relleno mediante `.icon--brand`.
 - El contenido es visible desde el inicio. El revelado progresivo solo aplica
   un énfasis breve; `prefers-reduced-motion` elimina animaciones y reproducción
   automática. El carrusel permite flechas, indicadores, teclado, gesto táctil
@@ -86,15 +91,34 @@ Comprobación rápida de sintaxis: `node --check js/main.js`.
 Los destinos se comprobaron sin iniciar sesión en las aplicaciones ni modificar
 sus datos. CEDIVETS conserva expresamente el enlace «Ver vista previa».
 
+## Actualización de diciembre de 2026
+
+- Nuevas tarjetas: Raciones VetJB (personal) y SERVET DDT MVZ (colaboración,
+  con enlaces a la tienda y a PERSEO SMART POS). Suite Vet recupera su enlace.
+- Cifras del inicio: 7 iniciativas, 4 personales y 3 colaboraciones.
+- Personales en cuadrícula 2 × 2 (`.project-grid--two`); colaboraciones en tres
+  columnas. «Mi camino» pasa a cuatro columnas e incluye Exposiciones y Raciones.
+- La galería sustituye los espacios vacíos por capturas enlazadas de Raciones,
+  Suite Vet, CATTLE, Cartilla Digital, la tienda SERVET y Exposiciones.
+- Instagram en contacto y footer. GENESIS e Instaclau quedan fuera por ser
+  privados y no tener página pública.
+
+Destinos comprobados el 4 de diciembre de 2026, sin iniciar sesión:
+
+| Iniciativa / perfil | Destino | Resultado |
+| --- | --- | --- |
+| Suite Vet | https://suitevet.vetjb.com | HTTP 200, bienvenida de Suite Vet |
+| Raciones VetJB | https://raciones.vetjb.com | HTTP 200, formulador de raciones |
+| SERVET DDT MVZ | https://servetddt.vetjb.com | HTTP 200, tienda en línea |
+| PERSEO SMART POS | https://pos.vetjb.com | HTTP 200, pantalla de acceso |
+| Instagram | https://www.instagram.com/elranchodejuan_jo/ | HTTP 200, perfil @elranchodejuan_jo |
+
 ## Pendientes de contenido
 
-- **Suite Vet:** el antiguo enlace de GitHub Pages devuelve HTTP 404; su API de
-  Pages también devuelve 404 y `suitevet.vetjb.com` no tiene resolución DNS.
-  El README del proyecto no identifica otra URL pública. La tarjeta conserva
-  el resumen completo y omite el enlace hasta confirmar un destino funcional.
 - El antiguo enlace de Cartilla Digital en GitHub Pages devuelve HTTP 404 y
   se sustituye por el dominio confirmado de la tabla anterior.
-- La galería mantiene los espacios existentes para futuras fotos y capturas.
+- Las capturas de la galería se rehacen cuando cambie el diseño de un proyecto;
+  aún no hay fotografías personales ni de campo en la galería.
 - No se añaden LinkedIn ni otras redes sin una URL confirmada.
 
 ## Verificación de la segunda fase
