@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repositorio Ganadero · Ganadero desde cero</title>
+  <meta name="description" content="Lo que prometemos en los videos de «Ganadero desde cero»: fichas de razas, calculadoras y material para aprender ganadería desde cero." />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Repositorio Ganadero · Ganadero desde cero" />
+  <meta property="og:description" content="Fichas de razas, calculadoras y material de la serie con Bartolo." />
+  <meta property="og:image" content="https://vetjb.com/ganadero/img/bartolo.webp" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/ganadero/ganadero.css?v=1" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="/ganadero/">Repositorio <b>Ganadero</b></a>
+    <nav aria-label="Secciones del repositorio">
+      <a href="#palabras">Palabras</a>
+      <a href="#razas">Razas</a>
+      <a href="#parto">Calculadora</a>
+      <a href="#episodios">Episodios</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="portada__texto">
+        <p class="etiqueta">Serie · Ganadero desde cero</p>
+        <h1>Lo que te prometimos en el video, está aquí.</h1>
+        <p>Bartolo empezó con la ganadería sin saber nada. En cada episodio aprende algo nuevo, y en este repositorio queda el material para que tú también lo uses en tu finca.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#palabras">Busca tu palabra</a>
+          <a class="boton" href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">Ver la serie en Instagram</a>
+        </div>
+      </div>
+      <img class="portada__bartolo" src="/ganadero/img/bartolo.webp" alt="Bartolo, un ganadero principiante con sombrero de paja y camisa a cuadros, saludando" width="288" height="600" />
+    </section>
+
+    <section id="palabras" class="bloque">
+      <h2>¿Comentaste una palabra?</h2>
+      <p class="bloque__intro">Escríbela aquí y te llevo directo a lo que te prometimos.</p>
+      <form class="buscador" data-buscador>
+        <label for="palabra">Palabra del video</label>
+        <div class="buscador__fila">
+          <input id="palabra" name="palabra" type="text" placeholder="Ej.: RAZAS" autocomplete="off" autocapitalize="characters" />
+          <button class="boton boton--principal" type="submit">Ir</button>
+        </div>
+        <p class="buscador__estado" data-estado role="status" aria-live="polite"></p>
+      </form>
+      <ul class="palabras">
+        <li><a href="#razas"><b>RAZAS</b><span>Ficha de las 11 razas de la serie</span></a></li>
+        <li><a href="#parto"><b>PARTO</b><span>Calculadora «un parto por año»</span></a></li>
+      </ul>
+    </section>
+
+    <section id="razas" class="bloque">
+      <h2>Las 11 razas de la serie</h2>
+      <p class="bloque__intro">Cómo reconocerlas de perfil y para qué se crían. Filtra por tipo:</p>
+      <div class="filtros" role="group" aria-label="Filtrar razas por tipo">
+        <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="leche" aria-pressed="false">Leche</button>
+        <button type="button" class="filtro" data-filtro="carne" aria-pressed="false">Carne</button>
+        <button type="button" class="filtro" data-filtro="doble" aria-pressed="false">Doble propósito</button>
+        <button type="button" class="filtro" data-filtro="cebu" aria-pressed="false">Cebú</button>
+      </div>
+      <div class="razas">
+        <article class="raza" data-tipos="leche">
+          <img src="/ganadero/img/holstein.webp" alt="Vaca Holstein de perfil, blanca con manchas negras" width="576" height="372" loading="lazy" />
+          <h3>Holstein</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
+          <p><b>Origen:</b> Países Bajos y norte de Alemania (Frisia).</p>
+          <p><b>Se reconoce por:</b> manchas blancas y negras, cuerpo grande y ubre muy desarrollada.</p>
+          <p>Es la raza lechera que más litros produce; necesita buena comida y sufre con el calor.</p>
+        </article>
+        <article class="raza" data-tipos="leche">
+          <img src="/ganadero/img/jersey.webp" alt="Vaca Jersey de perfil, color canela con hocico oscuro" width="576" height="372" loading="lazy" />
+          <h3>Jersey</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
+          <p><b>Origen:</b> isla de Jersey, en el canal de la Mancha.</p>
+          <p><b>Se reconoce por:</b> color canela, cara cóncava y hocico oscuro con un anillo claro.</p>
+          <p>Es pequeña y su leche tiene más grasa y proteína: rinde más para queso y mantequilla.</p>
+        </article>
+        <article class="raza" data-tipos="leche doble">
+          <img src="/ganadero/img/pardo.webp" alt="Vaca Pardo Suizo de perfil, gris parda con hocico oscuro" width="576" height="372" loading="lazy" />
+          <h3>Pardo Suizo</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
+          <p><b>Origen:</b> los Alpes suizos.</p>
+          <p><b>Se reconoce por:</b> pelo pardo grisáceo, hocico oscuro rodeado de blanco y orejas peludas.</p>
+          <p>Rústica y de patas fuertes; en su origen era de doble propósito.</p>
+        </article>
+        <article class="raza" data-tipos="leche cebu">
+          <img src="/ganadero/img/gyr.webp" alt="Vaca Gyr de perfil, con pintas rojizas, frente abultada y orejas largas enrolladas" width="576" height="372" loading="lazy" />
+          <h3>Gyr</h3><p class="raza__tipo raza__tipo--cebu">Cebú lechero</p>
+          <p><b>Origen:</b> India (región de Gujarat).</p>
+          <p><b>Se reconoce por:</b> frente muy abultada, orejas largas enrolladas y pintas rojizas.</p>
+          <p>Aguanta el calor y los parásitos del trópico; es la base de muchos cruces lecheros.</p>
+        </article>
+        <article class="raza" data-tipos="leche">
+          <img src="/ganadero/img/girolando.webp" alt="Vaca Girolando de perfil, negra con orejas largas" width="576" height="372" loading="lazy" />
+          <h3>Girolando</h3><p class="raza__tipo raza__tipo--leche">Leche (cruce)</p>
+          <p><b>Origen:</b> Brasil, cruzando Gyr con Holstein.</p>
+          <p><b>Se reconoce por:</b> color variable (a menudo negro), orejas más largas que una Holstein.</p>
+          <p>Junta la leche de la Holstein con la resistencia al trópico del Gyr.</p>
+        </article>
+        <article class="raza" data-tipos="carne cebu">
+          <img src="/ganadero/img/brahman.webp" alt="Toro Brahman de perfil, gris con giba y papada grandes" width="576" height="372" loading="lazy" />
+          <h3>Brahman</h3><p class="raza__tipo raza__tipo--cebu">Cebú de carne</p>
+          <p><b>Origen:</b> Estados Unidos, a partir de cebúes traídos de la India.</p>
+          <p><b>Se reconoce por:</b> giba grande, papada colgante y orejas largas caídas.</p>
+          <p>Muy resistente al calor y a la garrapata; se usa mucho en cruces de carne en el trópico.</p>
+        </article>
+        <article class="raza" data-tipos="carne cebu">
+          <img src="/ganadero/img/nelore.webp" alt="Toro Nelore de perfil, blanco con giba" width="576" height="372" loading="lazy" />
+          <h3>Nelore</h3><p class="raza__tipo raza__tipo--cebu">Cebú de carne</p>
+          <p><b>Origen:</b> Brasil, a partir del ganado Ongole de la India.</p>
+          <p><b>Se reconoce por:</b> pelo blanco, giba marcada y orejas cortas.</p>
+          <p>Es la raza de carne más numerosa de Brasil; rústica y buena pastoreando.</p>
+        </article>
+        <article class="raza" data-tipos="carne">
+          <img src="/ganadero/img/angus.webp" alt="Vaca Angus de perfil, completamente negra y sin cuernos" width="576" height="372" loading="lazy" />
+          <h3>Angus</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
+          <p><b>Origen:</b> Escocia (Aberdeen y Angus).</p>
+          <p><b>Se reconoce por:</b> toda negra (o roja en el Red Angus) y sin cuernos de nacimiento.</p>
+          <p>Famosa por el marmoleo: grasa entre las fibras que hace la carne más jugosa.</p>
+        </article>
+        <article class="raza" data-tipos="carne">
+          <img src="/ganadero/img/hereford.webp" alt="Vaca Hereford de perfil, roja con cara y vientre blancos" width="576" height="372" loading="lazy" />
+          <h3>Hereford</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
+          <p><b>Origen:</b> Inglaterra (condado de Herefordshire).</p>
+          <p><b>Se reconoce por:</b> cuerpo rojo con la cara, el vientre y las patas blancas.</p>
+          <p>Dócil y buena engordando a pasto.</p>
+        </article>
+        <article class="raza" data-tipos="carne">
+          <img src="/ganadero/img/charolais.webp" alt="Vaca Charolais de perfil, color crema" width="576" height="372" loading="lazy" />
+          <h3>Charolais</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
+          <p><b>Origen:</b> Francia (región de Charolles).</p>
+          <p><b>Se reconoce por:</b> pelo blanco crema y mucha musculatura.</p>
+          <p>Crece rápido y da animales pesados; se usa mucho para cruzar.</p>
+        </article>
+        <article class="raza" data-tipos="carne leche doble">
+          <img src="/ganadero/img/simmental.webp" alt="Vaca Simmental de perfil, rojiza con cara blanca" width="576" height="372" loading="lazy" />
+          <h3>Simmental</h3><p class="raza__tipo raza__tipo--doble">Doble propósito</p>
+          <p><b>Origen:</b> Suiza (valle del Simme).</p>
+          <p><b>Se reconoce por:</b> color rojizo o dorado con la cara blanca.</p>
+          <p>Da buena carne y buena leche a la vez.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="parto" class="bloque">
+      <h2>Calculadora «un parto por año»</h2>
+      <p class="bloque__intro">Pon la fecha del servicio (monta o inseminación) y te digo cuándo pare y hasta cuándo debe volver a quedar preñada para tener un ternero cada año.</p>
+      <form class="calculadora" data-calculadora>
+        <label>Fecha del servicio
+          <input type="date" name="servicio" required />
+        </label>
+        <label>Tipo de vaca
+          <select name="tipo">
+            <option value="283">Europea (Holstein, Jersey, Angus…) · 283 días</option>
+            <option value="292">Cebú (Brahman, Nelore…) · unos 292 días</option>
+          </select>
+        </label>
+        <button class="boton boton--principal" type="submit">Calcular</button>
+      </form>
+      <div class="resultado" data-resultado hidden>
+        <div><span>Parto probable</span><b data-parto></b></div>
+        <div><span>Debe volver a preñarse antes del</span><b data-limite></b></div>
+        <p data-explica></p>
+      </div>
+      <p class="nota">La gestación varía unos días según la raza y la vaca: es una fecha aproximada. Ante cualquier duda, consulta a tu veterinario.</p>
+    </section>
+
+    <section id="episodios" class="bloque">
+      <h2>Episodios</h2>
+      <ol class="episodios">
+        <li class="episodio episodio--listo"><span>Ya publicado</span><b>Un parto por año</b><p>Por qué una vaca debe preñarse a los 82 días de parir.</p></li>
+        <li class="episodio"><span>Próximamente · Episodio 0</span><b>Bartolo heredó 10 vacas… y no sabe nada</b></li>
+        <li class="episodio"><span>Próximamente · Episodio 1</span><b>¿Leche, carne o doble propósito?</b></li>
+      </ol>
+      <a class="boton boton--principal" href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">Sigue la serie en @elranchodejuan_jo</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Material educativo de <a href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">@elranchodejuan_jo</a> · Juan José Bajaña, estudiante de Medicina Veterinaria (UTMACH).</p>
+  </footer>
+
+  <script src="/ganadero/ganadero.js?v=1" defer></script>
+</body>
+</html>
