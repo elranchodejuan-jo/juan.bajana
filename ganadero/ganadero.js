@@ -34,6 +34,41 @@
     }),
   );
 
+  // Carrusel dibujo ↔ foto real de cada raza. Alterna solo cada ~4 s (desfasado entre tarjetas); se detiene al pasar el
+  // mouse o enfocar, y para siempre si la persona elige una vista. Sin movimiento automático si pide menos movimiento.
+  const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-carrusel]").forEach((carrusel, i) => {
+    const vistas = carrusel.querySelectorAll("[data-vista]");
+    const botones = carrusel.querySelectorAll("[data-ir]");
+    let actual = "dibujo";
+    let pausado = false;
+    let elegido = false;
+    const mostrar = (nombre) => {
+      actual = nombre;
+      vistas.forEach((v) => {
+        const activa = v.dataset.vista === nombre;
+        v.classList.toggle("is-activa", activa);
+        v.setAttribute("aria-hidden", String(!activa));
+      });
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ir === nombre)));
+    };
+    botones.forEach((b) =>
+      b.addEventListener("click", () => {
+        elegido = true;
+        mostrar(b.dataset.ir);
+      }),
+    );
+    ["mouseenter", "focusin"].forEach((ev) => carrusel.addEventListener(ev, () => (pausado = true)));
+    ["mouseleave", "focusout"].forEach((ev) => carrusel.addEventListener(ev, () => (pausado = false)));
+    if (!quieto) {
+      setTimeout(() => {
+        setInterval(() => {
+          if (!pausado && !elegido && !document.hidden) mostrar(actual === "dibujo" ? "foto" : "dibujo");
+        }, 4000);
+      }, (i % 4) * 700);
+    }
+  });
+
   // Calculadora: parto = servicio + gestación; para un ternero por año (365 días) debe volver a preñarse
   // a más tardar 365 − gestación días después del parto (82 días con 283 de gestación).
   const calc = document.querySelector("[data-calculadora]");
