@@ -103,7 +103,7 @@ html:not(.js) .site-header { position: static; }
 .nav-menu a:hover { color: var(--color-text); background: var(--color-surface); }
 .nav-menu a.is-active { color: var(--color-cyan); background: var(--color-surface); box-shadow: inset 0 -2px var(--color-cyan); }
 .nav-menu a:is(:hover, .is-active) .terminal-path { color: var(--color-cyan); }
-.nav-menu a.nav-exposiciones { color: var(--color-cyan); font-size: 0.6875rem; letter-spacing: 0.02em; }
+.nav-menu a:is(.nav-exposiciones, .nav-ganadero) { color: var(--color-cyan); font-size: 0.6875rem; letter-spacing: 0.02em; }
 .nav-toggle { display: none; width: 44px; height: 44px; place-items: center; border: var(--border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
 .nav-toggle__close, .nav-toggle.is-active .nav-toggle__open { display: none; }
 .nav-toggle.is-active .nav-toggle__close { display: block; }
@@ -143,6 +143,7 @@ html:not(.js) .site-header { position: static; }
 .hero__exposiciones small { display: block; color: var(--color-muted); font: 400 0.8125rem/1.5 var(--font-body); margin-top: 2px; }
 .hero__exposiciones > .icon:last-child { width: 16px; height: 16px; }
 .hero__exposiciones:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.hero__ganadero { display: flex; width: fit-content; margin-top: var(--space-2); }
 .hero__discipline { color: var(--color-muted); font-size: 0.6875rem; margin-top: var(--space-5); margin-bottom: 0; }
 .terminal-window { position: relative; background: var(--color-surface); border: var(--border); border-radius: var(--radius-panel); overflow: hidden; }
 .terminal-window__bar { display: flex; align-items: center; gap: var(--space-3); padding: 14px 20px; border-bottom: var(--border); color: var(--color-muted); font: 400 0.75rem/1.5 var(--font-mono); }
