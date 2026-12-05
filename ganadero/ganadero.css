@@ -118,11 +118,22 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 
 .episodios { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 10px; }
 .episodio { padding: 16px 20px; border-radius: var(--radio); background: var(--papel); border: 1px dashed var(--borde); }
-.episodio span { display: block; font-size: 0.85rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: 0.04em; }
+.episodio > span { display: block; font-size: 0.85rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: 0.04em; }
 .episodio b { font-size: 1.15rem; }
 .episodio p { margin: 4px 0 0; color: var(--suave); }
 .episodio--listo { border: 1px solid var(--verde); }
-.episodio--listo span { color: var(--verde); }
+.episodio--listo > span { color: var(--verde); }
+
+.redes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.redes__titulo { margin-top: 8px; font-size: 1.2rem; }
+.red { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 99px; font-weight: 700; font-size: 0.92rem; text-decoration: none; color: #fff; }
+.redes--grandes .red { min-height: 48px; font-size: 1rem; padding: 10px 20px; }
+.red--instagram { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.red--facebook { background: #1877f2; }
+.red--youtube { background: #ff0000; }
+.red--pronto { background: transparent; color: var(--suave); border: 2px dashed var(--borde); }
+a.red:hover { filter: brightness(1.08); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
+a.red:focus-visible { outline: 3px solid var(--paja); outline-offset: 2px; }
 
 .pie { text-align: center; padding: 32px 16px 48px; color: var(--suave); font-size: 0.9rem; }
 

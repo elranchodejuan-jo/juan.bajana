@@ -61,3 +61,12 @@ test('calculadora: 283 días de gestación dejan 82 días para volver a preñar'
   assert.match(r.querySelector('[data-limite]').textContent, /1 de enero de 2027/);
   assert.match(r.querySelector('[data-explica]').textContent, /82 días/);
 });
+
+test('los espacios de redes sin enlace no son enlaces y los enlaces abren en otra pestaña de forma segura', () => {
+  const w = cargar();
+  for (const r of w.document.querySelectorAll('.red--pronto')) assert.equal(r.tagName, 'SPAN');
+  for (const a of w.document.querySelectorAll('a.red')) {
+    assert.match(a.href, /^https:\/\//);
+    assert.equal(a.rel, 'noopener noreferrer');
+  }
+});
