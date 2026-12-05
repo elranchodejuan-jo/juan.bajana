@@ -9,9 +9,14 @@ const script = await readFile(new URL('../ganadero/ganadero.js', import.meta.url
 
 function cargar() {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://vetjb.com/ganadero/' });
+  // «Menos movimiento»: el carrusel no arranca temporizadores (jsdom no trae matchMedia).
+  dom.window.matchMedia = () => ({ matches: true });
   dom.window.eval(script);
+  abiertas.push(dom.window);
   return dom.window;
 }
+const abiertas = [];
+test.after(() => abiertas.forEach((w) => w.close()));
 const enviar = (w, form) => form.dispatchEvent(new w.Event('submit', { cancelable: true }));
 
 test('la sección es independiente: no carga los estilos ni la navegación del sitio principal', () => {
@@ -69,4 +74,18 @@ test('los espacios de redes sin enlace no son enlaces y los enlaces abren en otr
     assert.match(a.href, /^https:\/\//);
     assert.equal(a.rel, 'noopener noreferrer');
   }
+});
+
+test('cada raza tiene carrusel dibujo/foto con crédito y los botones cambian la vista', () => {
+  const w = cargar();
+  const carruseles = w.document.querySelectorAll('[data-carrusel]');
+  assert.equal(carruseles.length, 11);
+  for (const c of carruseles) {
+    assert.match(c.querySelector('figcaption').textContent, /Foto: .+ · .+ · Wikimedia Commons/);
+  }
+  const c = carruseles[0];
+  c.querySelector('[data-ir="foto"]').click();
+  assert.ok(c.querySelector('[data-vista="foto"]').classList.contains('is-activa'));
+  assert.equal(c.querySelector('[data-vista="dibujo"]').getAttribute('aria-hidden'), 'true');
+  assert.equal(c.querySelector('[data-ir="foto"]').getAttribute('aria-pressed'), 'true');
 });

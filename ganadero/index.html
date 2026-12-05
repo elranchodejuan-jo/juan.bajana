@@ -10,7 +10,7 @@
   <meta property="og:description" content="Fichas de razas, calculadoras y material de la serie con Bartolo." />
   <meta property="og:image" content="https://vetjb.com/ganadero/img/bartolo.webp" />
   <link rel="icon" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/ganadero/ganadero.css?v=2" />
+  <link rel="stylesheet" href="/ganadero/ganadero.css?v=3" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -58,7 +58,7 @@
 
     <section id="razas" class="bloque">
       <h2>Las 11 razas de la serie</h2>
-      <p class="bloque__intro">Cómo reconocerlas de perfil y para qué se crían. Filtra por tipo:</p>
+      <p class="bloque__intro">Cómo reconocerlas de perfil y para qué se crían. Cada ficha alterna el dibujo de la serie con una foto real de la raza. Filtra por tipo:</p>
       <div class="filtros" role="group" aria-label="Filtrar razas por tipo">
         <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
         <button type="button" class="filtro" data-filtro="leche" aria-pressed="false">Leche</button>
@@ -68,77 +68,176 @@
       </div>
       <div class="razas">
         <article class="raza" data-tipos="leche">
-          <img src="/ganadero/img/holstein.webp" alt="Vaca Holstein de perfil, blanca con manchas negras" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/holstein.webp" alt="Dibujo: Holstein de perfil, blanca con manchas negras" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/holstein.webp" alt="Foto real de un ejemplar Holstein" width="900" height="627" loading="lazy" /><figcaption>Foto: Keith Weller/USDA · dominio público · <a href="https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Holstein">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Holstein</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
           <p><b>Origen:</b> Países Bajos y norte de Alemania (Frisia).</p>
           <p><b>Se reconoce por:</b> manchas blancas y negras, cuerpo grande y ubre muy desarrollada.</p>
           <p>Es la raza lechera que más litros produce; necesita buena comida y sufre con el calor.</p>
         </article>
         <article class="raza" data-tipos="leche">
-          <img src="/ganadero/img/jersey.webp" alt="Vaca Jersey de perfil, color canela con hocico oscuro" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/jersey.webp" alt="Dibujo: Jersey de perfil, color canela con hocico oscuro" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/jersey.webp" alt="Foto real de un ejemplar Jersey" width="730" height="489" loading="lazy" /><figcaption>Foto: Phronimoi · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hiruzen_Jersey_Land_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Jersey">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Jersey</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
           <p><b>Origen:</b> isla de Jersey, en el canal de la Mancha.</p>
           <p><b>Se reconoce por:</b> color canela, cara cóncava y hocico oscuro con un anillo claro.</p>
           <p>Es pequeña y su leche tiene más grasa y proteína: rinde más para queso y mantequilla.</p>
         </article>
         <article class="raza" data-tipos="leche doble">
-          <img src="/ganadero/img/pardo.webp" alt="Vaca Pardo Suizo de perfil, gris parda con hocico oscuro" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/pardo.webp" alt="Dibujo: Pardo Suizo de perfil, gris parda con hocico oscuro" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/pardo.webp" alt="Foto real de un ejemplar Pardo Suizo" width="704" height="524" loading="lazy" /><figcaption>Foto: Malcolm Morley · dominio público · <a href="https://commons.wikimedia.org/wiki/File:Brown_swiss.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Pardo Suizo">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Pardo Suizo</h3><p class="raza__tipo raza__tipo--leche">Leche</p>
           <p><b>Origen:</b> los Alpes suizos.</p>
           <p><b>Se reconoce por:</b> pelo pardo grisáceo, hocico oscuro rodeado de blanco y orejas peludas.</p>
           <p>Rústica y de patas fuertes; en su origen era de doble propósito.</p>
         </article>
         <article class="raza" data-tipos="leche cebu">
-          <img src="/ganadero/img/gyr.webp" alt="Vaca Gyr de perfil, con pintas rojizas, frente abultada y orejas largas enrolladas" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/gyr.webp" alt="Dibujo: Gyr de perfil, con pintas rojizas, frente abultada y orejas largas enrolladas" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/gyr.webp" alt="Foto real de un ejemplar Gyr" width="900" height="641" loading="lazy" /><figcaption>Foto: Pavanaja · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Gir_02.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Gyr">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Gyr</h3><p class="raza__tipo raza__tipo--cebu">Cebú lechero</p>
           <p><b>Origen:</b> India (región de Gujarat).</p>
           <p><b>Se reconoce por:</b> frente muy abultada, orejas largas enrolladas y pintas rojizas.</p>
           <p>Aguanta el calor y los parásitos del trópico; es la base de muchos cruces lecheros.</p>
         </article>
         <article class="raza" data-tipos="leche">
-          <img src="/ganadero/img/girolando.webp" alt="Vaca Girolando de perfil, negra con orejas largas" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/girolando.webp" alt="Dibujo: Girolando de perfil, negra con orejas largas" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/girolando.webp" alt="Foto real de un ejemplar Girolando" width="697" height="494" loading="lazy" /><figcaption>Foto: teliocampos · dominio público · <a href="https://commons.wikimedia.org/wiki/File:Meio-sangue.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Girolando">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Girolando</h3><p class="raza__tipo raza__tipo--leche">Leche (cruce)</p>
           <p><b>Origen:</b> Brasil, cruzando Gyr con Holstein.</p>
           <p><b>Se reconoce por:</b> color variable (a menudo negro), orejas más largas que una Holstein.</p>
           <p>Junta la leche de la Holstein con la resistencia al trópico del Gyr.</p>
         </article>
         <article class="raza" data-tipos="carne cebu">
-          <img src="/ganadero/img/brahman.webp" alt="Toro Brahman de perfil, gris con giba y papada grandes" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/brahman.webp" alt="Dibujo: Brahman de perfil, gris con giba y papada grandes" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/brahman.webp" alt="Foto real de un ejemplar Brahman" width="899" height="631" loading="lazy" /><figcaption>Foto: Jose Reynaldo da Fonseca · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Brahan_(Carmel)_EMAPA_100307_1.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Brahman">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Brahman</h3><p class="raza__tipo raza__tipo--cebu">Cebú de carne</p>
           <p><b>Origen:</b> Estados Unidos, a partir de cebúes traídos de la India.</p>
           <p><b>Se reconoce por:</b> giba grande, papada colgante y orejas largas caídas.</p>
           <p>Muy resistente al calor y a la garrapata; se usa mucho en cruces de carne en el trópico.</p>
         </article>
         <article class="raza" data-tipos="carne cebu">
-          <img src="/ganadero/img/nelore.webp" alt="Toro Nelore de perfil, blanco con giba" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/nelore.webp" alt="Dibujo: Nelore de perfil, blanco con giba" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/nelore.webp" alt="Foto real de un ejemplar Nelore" width="900" height="744" loading="lazy" /><figcaption>Foto: José Reynaldo da Fonseca · <a href="https://creativecommons.org/licenses/by/2.5/deed.es" target="_blank" rel="noopener noreferrer">CC BY 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Touro_Nelore_REFON.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Nelore">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Nelore</h3><p class="raza__tipo raza__tipo--cebu">Cebú de carne</p>
           <p><b>Origen:</b> Brasil, a partir del ganado Ongole de la India.</p>
           <p><b>Se reconoce por:</b> pelo blanco, giba marcada y orejas cortas.</p>
           <p>Es la raza de carne más numerosa de Brasil; rústica y buena pastoreando.</p>
         </article>
         <article class="raza" data-tipos="carne">
-          <img src="/ganadero/img/angus.webp" alt="Vaca Angus de perfil, completamente negra y sin cuernos" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/angus.webp" alt="Dibujo: Angus de perfil, completamente negra y sin cuernos" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/angus.webp" alt="Foto real de un ejemplar Angus" width="900" height="601" loading="lazy" /><figcaption>Foto: blmcalifornia · dominio público · <a href="https://commons.wikimedia.org/wiki/File:Bobbitt_Eagle_LakeFO_Collared_Cattle_near_Horse_Lake_(53863508041).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Angus">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Angus</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
           <p><b>Origen:</b> Escocia (Aberdeen y Angus).</p>
           <p><b>Se reconoce por:</b> toda negra (o roja en el Red Angus) y sin cuernos de nacimiento.</p>
           <p>Famosa por el marmoleo: grasa entre las fibras que hace la carne más jugosa.</p>
         </article>
         <article class="raza" data-tipos="carne">
-          <img src="/ganadero/img/hereford.webp" alt="Vaca Hereford de perfil, roja con cara y vientre blancos" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/hereford.webp" alt="Dibujo: Hereford de perfil, roja con cara y vientre blancos" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/hereford.webp" alt="Foto real de un ejemplar Hereford" width="900" height="514" loading="lazy" /><figcaption>Foto: Michael MacNeil, USDA · dominio público · <a href="https://commons.wikimedia.org/wiki/File:Hereford67-300.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Hereford">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Hereford</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
           <p><b>Origen:</b> Inglaterra (condado de Herefordshire).</p>
           <p><b>Se reconoce por:</b> cuerpo rojo con la cara, el vientre y las patas blancas.</p>
           <p>Dócil y buena engordando a pasto.</p>
         </article>
         <article class="raza" data-tipos="carne">
-          <img src="/ganadero/img/charolais.webp" alt="Vaca Charolais de perfil, color crema" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/charolais.webp" alt="Dibujo: Charolais de perfil, color crema" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/charolais.webp" alt="Foto real de un ejemplar Charolais" width="900" height="610" loading="lazy" /><figcaption>Foto: Dirk Ingo Franke · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cahrlais_in_edemannswisch1.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Charolais">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Charolais</h3><p class="raza__tipo raza__tipo--carne">Carne</p>
           <p><b>Origen:</b> Francia (región de Charolles).</p>
           <p><b>Se reconoce por:</b> pelo blanco crema y mucha musculatura.</p>
           <p>Crece rápido y da animales pesados; se usa mucho para cruzar.</p>
         </article>
         <article class="raza" data-tipos="carne leche doble">
-          <img src="/ganadero/img/simmental.webp" alt="Vaca Simmental de perfil, rojiza con cara blanca" width="576" height="372" loading="lazy" />
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__marco">
+              <figure class="carrusel__vista is-activa" data-vista="dibujo"><img src="/ganadero/img/simmental.webp" alt="Dibujo: Simmental de perfil, rojiza con cara blanca" width="576" height="372" loading="lazy" /></figure>
+              <figure class="carrusel__vista carrusel__vista--foto" data-vista="foto" aria-hidden="true"><img src="/ganadero/img/fotos/simmental.webp" alt="Foto real de un ejemplar Simmental" width="900" height="538" loading="lazy" /><figcaption>Foto: Richard Bartz, Munich Makro Freak · <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Bos_taurus_taurus_sideview_2.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+            </div>
+            <div class="carrusel__botones" role="group" aria-label="Ver dibujo o foto de Simmental">
+              <button type="button" data-ir="dibujo" aria-pressed="true">Dibujo</button>
+              <button type="button" data-ir="foto" aria-pressed="false">Foto real</button>
+            </div>
+          </div>
           <h3>Simmental</h3><p class="raza__tipo raza__tipo--doble">Doble propósito</p>
           <p><b>Origen:</b> Suiza (valle del Simme).</p>
           <p><b>Se reconoce por:</b> color rojizo o dorado con la cara blanca.</p>
@@ -188,9 +287,10 @@
   </main>
 
   <footer class="pie">
+    <p>Fotos reales de Wikimedia Commons, con el crédito y la licencia de cada autor en su ficha. Dibujos propios de la serie.</p>
     <p>Material educativo de <a href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">@elranchodejuan_jo</a> · Juan José Bajaña, estudiante de Medicina Veterinaria (UTMACH).</p>
   </footer>
 
-  <script src="/ganadero/ganadero.js?v=1" defer></script>
+  <script src="/ganadero/ganadero.js?v=2" defer></script>
 </body>
 </html>
