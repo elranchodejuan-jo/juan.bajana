@@ -99,8 +99,9 @@ sus datos. CEDIVETS conserva expresamente el enlace «Ver vista previa».
 - Personales en cuadrícula 2 × 2 (`.project-grid--two`); colaboraciones en tres
   columnas. «Mi camino» pasa a cuatro columnas e incluye Exposiciones y Raciones.
 - La galería sustituye los espacios vacíos por capturas enlazadas de Raciones,
-  Suite Vet, CATTLE, Cartilla Digital, la tienda SERVET y Exposiciones.
-- Instagram en contacto y footer. GENESIS e Instaclau quedan fuera por ser
+  Suite Vet, CATTLE, Cartilla Digital (panel de control aportado por el
+  propietario) y la tienda SERVET.
+- Instagram en contacto y footer. Se retira el enlace a GitHub del sitio. GENESIS e Instaclau quedan fuera por ser
   privados y no tener página pública.
 
 Destinos comprobados el 4 de diciembre de 2026, sin iniciar sesión:
