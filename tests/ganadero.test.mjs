@@ -118,3 +118,34 @@ test('al tocar la foto se abre el visor con esa raza y se puede pasar a la anima
   visor.querySelector('[data-cerrar]').click();
   assert.ok(!visor.hasAttribute('open'));
 });
+
+test('la palabra TRUCO (ep. 1) lleva a su propia sección, aparte de RAZAS', () => {
+  const w = cargar();
+  const form = w.document.querySelector('[data-buscador]');
+  form.elements.namedItem('palabra').value = 'truco';
+  enviar(w, form);
+  assert.equal(w.location.hash, '#truco');
+  assert.ok(w.document.querySelector('#truco .tipo--leche') && w.document.querySelector('#truco .tipo--carne') && w.document.querySelector('#truco .tipo--doble'));
+  assert.ok(w.document.querySelector('.palabras a[href="#truco"]'));
+});
+
+test('juego del truco: acierta, explica, muestra el crédito de la foto y cuenta los aciertos', () => {
+  const w = cargar();
+  const j = w.document.querySelector('[data-juego]');
+  assert.equal(j.querySelector('[data-juego-foto]').getAttribute('src'), '/ganadero/img/fotos/holstein.webp');
+  assert.match(j.querySelector('[data-juego-credito]').textContent, /^Foto: /);
+  j.querySelector('[data-respuesta="leche"]').click();
+  assert.match(j.querySelector('[data-juego-resultado]').textContent, /¡Correcto! Es Holstein, de leche/);
+  assert.match(j.querySelector('[data-juego-progreso]').textContent, /aciertos: 1/);
+  j.querySelector('[data-juego-siguiente]').click();
+  j.querySelector('[data-respuesta="leche"]').click(); // la Angus es de carne
+  assert.match(j.querySelector('[data-juego-resultado]').textContent, /Casi\. Es Angus, de carne/);
+  assert.equal(j.querySelector('[data-respuesta="carne"]').dataset.estado, 'bien');
+});
+
+test('«Ejemplos» del truco filtra las razas por ese tipo', () => {
+  const w = cargar();
+  w.document.querySelector('[data-ver-tipo="carne"]').click();
+  const visibles = [...w.document.querySelectorAll('.raza')].filter((r) => !r.hidden).map((r) => r.dataset.raza);
+  assert.ok(visibles.includes('angus') && !visibles.includes('holstein'));
+});

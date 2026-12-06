@@ -147,6 +147,9 @@ body.con-visor { overflow: hidden; }
 .visor__pista-texto { margin: 0; padding: 0 16px 14px; text-align: center; font-weight: 700; color: var(--verde); font-size: 0.9rem; }
 .visor__pista-texto[hidden] { display: block; visibility: hidden; }
 @media (max-width: 640px) {
+  .cabecera nav { gap: 0; }
+  .cabecera nav a { padding: 8px 7px; font-size: 0.86rem; }
+  .bloque { scroll-margin-top: 104px; }
   .visor { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
   .visor__pista { flex: 1; align-items: center; }
 }
@@ -157,6 +160,41 @@ body.con-visor { overflow: hidden; }
 .raza__tipo--carne { background: var(--carne); }
 .raza__tipo--cebu { background: var(--cebu); }
 .raza__tipo--doble { background: var(--doble); }
+
+/* El truco (ep. 1): cuña, bloque y en el medio, y el juego para practicar */
+.tipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: start; margin-top: 20px; }
+.tipo { background: var(--papel); border: 1px solid var(--borde); border-top: 6px solid var(--c); border-radius: var(--radio); padding: 12px 18px 16px; }
+.tipo--leche { --c: var(--leche); }
+.tipo--carne { --c: var(--carne); }
+.tipo--doble { --c: #d97706; }
+.tipo__figura { position: relative; margin: 0; aspect-ratio: 576 / 372; border-radius: 14px; background: var(--fondo); }
+.tipo__figura img, .tipo__forma { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tipo h3 { margin: 10px 0 6px; font-size: 1.2rem; }
+.tipo h3 b { color: var(--c); }
+.tipo__n { margin-right: 6px; vertical-align: 2px; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.95rem; }
+.tipo ul { margin: 0; padding-left: 20px; font-size: 0.95rem; }
+.tipo li { margin: 4px 0; }
+.tipo__ejemplos { margin: 10px 0 0; font-size: 0.92rem; }
+.tipo__ejemplos a { color: var(--c); font-weight: 700; }
+.tipo__calor { margin: 16px 0 0; padding: 14px 18px; border-radius: var(--radio); background: #fdf3df; }
+.juego { margin: 24px 0 8px; padding: 18px; background: var(--papel); border: 2px solid var(--verde); border-radius: var(--radio); text-align: center; }
+.juego h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.juego__progreso { margin: 0 0 10px; color: var(--suave); font-weight: 600; }
+.juego__foto { margin: 0 auto; max-width: 560px; }
+.juego__foto img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; background: var(--verde-claro); }
+.juego__foto figcaption { margin-top: 6px; font-size: 0.72rem; color: var(--suave); }
+.juego__foto figcaption a { color: var(--suave); }
+.juego__opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 6px; }
+.juego__opciones button { min-height: 46px; padding: 8px 18px; border-radius: 99px; border: 2px solid var(--borde); background: var(--papel); font: 700 1rem inherit; font-family: inherit; cursor: pointer; color: var(--texto); }
+.juego__opciones button:hover:not(:disabled) { border-color: var(--verde); }
+.juego__opciones button:focus-visible { outline: 3px solid var(--paja); outline-offset: 2px; }
+.juego__opciones button[data-estado="bien"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+.juego__opciones button[data-estado="mal"] { background: #fbe4e2; border-color: var(--rojo); color: var(--rojo); }
+.juego__opciones button:disabled:not([data-estado]) { opacity: 0.5; }
+.juego__resultado { min-height: 1.5em; margin: 8px auto; max-width: 52ch; font-weight: 600; }
+.juego__resultado--bien { color: var(--verde); }
+.juego__resultado--mal { color: var(--rojo); }
+.juego__siguiente[hidden] { display: none; }
 
 .calculadora { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 20px 0; padding: 20px; background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); }
 .calculadora label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; flex: 1 1 220px; }
