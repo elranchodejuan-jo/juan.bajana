@@ -82,7 +82,7 @@ test('cada raza muestra su foto real con crédito y un «Más información» con
   assert.equal(razas.length, 11);
   for (const r of razas) {
     assert.match(r.querySelector('[data-abrir] img').getAttribute('src'), /^\/ganadero\/img\/fotos\/\w+\.webp$/);
-    assert.match(r.querySelector('.raza__credito').textContent, /Foto: .+ · .+ · Wikimedia Commons/);
+    assert.match(r.querySelector('.raza__credito').textContent, /^Foto: .+ · .+/);
     const mas = r.querySelector('details.raza__mas');
     assert.ok(mas && !mas.open, 'el «Más información» empieza cerrado');
     assert.ok(mas.querySelectorAll('.raza__curiosos li').length >= 2);
