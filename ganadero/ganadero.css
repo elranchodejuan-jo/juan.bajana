@@ -60,7 +60,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 .portada h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.02em; }
 .portada__texto { padding-bottom: clamp(24px, 5vw, 56px); }
 .portada__texto > p:not(.etiqueta) { font-size: 1.12rem; color: var(--suave); max-width: 56ch; }
-.portada__bartolo { width: clamp(150px, 24vw, 280px); display: block; }
+.portada__bartolo { width: clamp(200px, 32vw, 380px); height: auto; display: block; }
 .etiqueta { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 99px; background: var(--paja); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
