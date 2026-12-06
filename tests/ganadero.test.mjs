@@ -26,7 +26,7 @@ test('la sección es independiente: no carga los estilos ni la navegación del s
 
 test('cada imagen de raza referenciada existe', async () => {
   const w = cargar();
-  for (const img of w.document.querySelectorAll('img')) {
+  for (const img of w.document.querySelectorAll('img[src]')) {
     await readFile(new URL('..' + img.getAttribute('src'), import.meta.url));
   }
 });
@@ -76,16 +76,45 @@ test('los espacios de redes sin enlace no son enlaces y los enlaces abren en otr
   }
 });
 
-test('cada raza tiene carrusel dibujo/foto con crédito y los botones cambian la vista', () => {
+test('cada raza muestra su foto real con crédito y un «Más información» con datos curiosos y fuente', () => {
   const w = cargar();
-  const carruseles = w.document.querySelectorAll('[data-carrusel]');
-  assert.equal(carruseles.length, 11);
-  for (const c of carruseles) {
-    assert.match(c.querySelector('figcaption').textContent, /Foto: .+ · .+ · Wikimedia Commons/);
+  const razas = w.document.querySelectorAll('.raza');
+  assert.equal(razas.length, 11);
+  for (const r of razas) {
+    assert.match(r.querySelector('[data-abrir] img').getAttribute('src'), /^\/ganadero\/img\/fotos\/\w+\.webp$/);
+    assert.match(r.querySelector('.raza__credito').textContent, /Foto: .+ · .+ · Wikimedia Commons/);
+    const mas = r.querySelector('details.raza__mas');
+    assert.ok(mas && !mas.open, 'el «Más información» empieza cerrado');
+    assert.ok(mas.querySelectorAll('.raza__curiosos li').length >= 2);
+    for (const a of mas.querySelectorAll('.raza__fuente a')) {
+      assert.match(a.href, /^https:\/\//);
+      assert.equal(a.rel, 'noopener noreferrer');
+    }
   }
-  const c = carruseles[0];
-  c.querySelector('[data-ir="foto"]').click();
-  assert.ok(c.querySelector('[data-vista="foto"]').classList.contains('is-activa'));
-  assert.equal(c.querySelector('[data-vista="dibujo"]').getAttribute('aria-hidden'), 'true');
-  assert.equal(c.querySelector('[data-ir="foto"]').getAttribute('aria-pressed'), 'true');
+});
+
+test('cada raza tiene su animación y su dibujo (póster) en el sitio', async () => {
+  const w = cargar();
+  for (const r of w.document.querySelectorAll('.raza')) {
+    await readFile(new URL(`../ganadero/anim/${r.dataset.raza}.mp4`, import.meta.url));
+    await readFile(new URL(`../ganadero/img/${r.dataset.raza}.webp`, import.meta.url));
+  }
+});
+
+test('al tocar la foto se abre el visor con esa raza y se puede pasar a la animación', () => {
+  const w = cargar();
+  const visor = w.document.querySelector('[data-visor]');
+  const angus = w.document.querySelector('.raza[data-raza="angus"]');
+  angus.querySelector('[data-abrir]').click();
+  assert.ok(visor.hasAttribute('open'));
+  assert.equal(visor.querySelector('[data-visor-titulo]').textContent, 'Angus');
+  assert.equal(visor.querySelector('[data-visor-foto]').getAttribute('src'), '/ganadero/img/fotos/angus.webp');
+  assert.match(visor.querySelector('[data-visor-credito]').textContent, /Wikimedia Commons/);
+  assert.match(visor.querySelector('[data-visor-video]').getAttribute('src'), /\/ganadero\/anim\/angus\.mp4$/);
+  assert.equal(visor.querySelector('[data-punto="0"]').getAttribute('aria-selected'), 'true');
+  visor.querySelector('[data-punto="1"]').click();
+  assert.equal(visor.querySelector('[data-punto="1"]').getAttribute('aria-selected'), 'true');
+  assert.ok(visor.querySelector('[data-paso="1"]').disabled);
+  visor.querySelector('[data-cerrar]').click();
+  assert.ok(!visor.hasAttribute('open'));
 });

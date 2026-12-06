@@ -1,5 +1,7 @@
-// Repositorio Ganadero: buscador de palabras, filtro de razas y calculadora «un parto por año».
+// Repositorio Ganadero: buscador de palabras, filtro y visor de razas, y calculadora «un parto por año».
 (() => {
+  const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // Palabra del video → sección. Para agregar una nueva, súmala aquí y en la lista de .palabras del HTML.
   const PALABRAS = { RAZAS: "#razas", RAZA: "#razas", PARTO: "#parto", PARTOS: "#parto" };
 
@@ -34,40 +36,80 @@
     }),
   );
 
-  // Carrusel dibujo ↔ foto real de cada raza. Alterna solo cada ~4 s (desfasado entre tarjetas); se detiene al pasar el
-  // mouse o enfocar, y para siempre si la persona elige una vista. Sin movimiento automático si pide menos movimiento.
-  const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-carrusel]").forEach((carrusel, i) => {
-    const vistas = carrusel.querySelectorAll("[data-vista]");
-    const botones = carrusel.querySelectorAll("[data-ir]");
-    let actual = "dibujo";
-    let pausado = false;
-    let elegido = false;
-    const mostrar = (nombre) => {
-      actual = nombre;
-      vistas.forEach((v) => {
-        const activa = v.dataset.vista === nombre;
-        v.classList.toggle("is-activa", activa);
-        v.setAttribute("aria-hidden", String(!activa));
-      });
-      botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ir === nombre)));
+  // Visor de cada raza: al tocar la foto se abre en grande; deslizando (o con flechas/teclado) se ve la animación
+  // de la serie. El video solo carga y corre cuando está a la vista.
+  const visor = document.querySelector("[data-visor]");
+  if (visor) {
+    const pista = visor.querySelector("[data-pista]");
+    const foto = visor.querySelector("[data-visor-foto]");
+    const credito = visor.querySelector("[data-visor-credito]");
+    const video = visor.querySelector("[data-visor-video]");
+    const titulo = visor.querySelector("[data-visor-titulo]");
+    const puntos = visor.querySelectorAll("[data-punto]");
+    const flechas = visor.querySelectorAll("[data-paso]");
+    const aviso = visor.querySelector("[data-desliza]");
+    let lamina = 0;
+    let origen = null;
+
+    const marcar = (n) => {
+      lamina = n;
+      puntos.forEach((p) => p.setAttribute("aria-selected", String(Number(p.dataset.punto) === n)));
+      flechas.forEach((f) => (f.disabled = (Number(f.dataset.paso) < 0 && n === 0) || (Number(f.dataset.paso) > 0 && n === 1)));
+      if (n === 1) {
+        aviso.hidden = true;
+        if (video.paused && video.play) video.play().catch(() => {});
+      } else if (video.pause) {
+        video.pause();
+      }
     };
-    botones.forEach((b) =>
-      b.addEventListener("click", () => {
-        elegido = true;
-        mostrar(b.dataset.ir);
+    const ir = (n) => {
+      const destino = Math.max(0, Math.min(1, n));
+      if (pista.scrollTo) pista.scrollTo({ left: destino * pista.clientWidth, behavior: quieto ? "auto" : "smooth" });
+      marcar(destino);
+    };
+    pista.addEventListener("scroll", () => {
+      if (pista.clientWidth) marcar(Math.round(pista.scrollLeft / pista.clientWidth));
+    }, { passive: true });
+    puntos.forEach((p) => p.addEventListener("click", () => ir(Number(p.dataset.punto))));
+    flechas.forEach((f) => f.addEventListener("click", () => ir(lamina + Number(f.dataset.paso))));
+    pista.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); ir(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ir(0); }
+    });
+
+    const cerrar = () => {
+      if (video.pause) video.pause();
+      if (visor.open && visor.close) visor.close();
+      visor.removeAttribute("open");
+      document.body.classList.remove("con-visor");
+      if (origen) origen.focus();
+    };
+    visor.querySelector("[data-cerrar]").addEventListener("click", cerrar);
+    visor.addEventListener("click", (e) => { if (e.target === visor) cerrar(); }); // clic fuera del panel
+    visor.addEventListener("close", () => document.body.classList.remove("con-visor"));
+
+    document.querySelectorAll("[data-abrir]").forEach((boton) =>
+      boton.addEventListener("click", () => {
+        const raza = boton.closest(".raza");
+        const img = boton.querySelector("img");
+        origen = boton;
+        titulo.textContent = raza.querySelector("h3").textContent;
+        foto.src = img.getAttribute("src");
+        foto.alt = img.alt;
+        credito.innerHTML = raza.querySelector(".raza__credito").innerHTML;
+        video.poster = `/ganadero/img/${raza.dataset.raza}.webp`;
+        video.src = `/ganadero/anim/${raza.dataset.raza}.mp4`;
+        video.setAttribute("aria-label", raza.dataset.animAlt || "");
+        aviso.hidden = false;
+        if (visor.showModal) visor.showModal();
+        else visor.setAttribute("open", "");
+        document.body.classList.add("con-visor");
+        pista.scrollLeft = 0;
+        marcar(0);
+        pista.focus();
       }),
     );
-    ["mouseenter", "focusin"].forEach((ev) => carrusel.addEventListener(ev, () => (pausado = true)));
-    ["mouseleave", "focusout"].forEach((ev) => carrusel.addEventListener(ev, () => (pausado = false)));
-    if (!quieto) {
-      setTimeout(() => {
-        setInterval(() => {
-          if (!pausado && !elegido && !document.hidden) mostrar(actual === "dibujo" ? "foto" : "dibujo");
-        }, 4000);
-      }, (i % 4) * 700);
-    }
-  });
+  }
 
   // Calculadora: parto = servicio + gestación; para un ternero por año (365 días) debe volver a preñarse
   // a más tardar 365 − gestación días después del parto (82 días con 283 de gestación).
