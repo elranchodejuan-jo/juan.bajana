@@ -1,9 +1,9 @@
-// Repositorio Ganadero: buscador de palabras, filtro y visor de razas, y calculadora «un parto por año».
+// Repositorio Ganadero: buscador de palabras, juego del truco, filtro y visor de razas, y calculadora «un parto por año».
 (() => {
   const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Palabra del video → sección. Para agregar una nueva, súmala aquí y en la lista de .palabras del HTML.
-  const PALABRAS = { RAZAS: "#razas", RAZA: "#razas", PARTO: "#parto", PARTOS: "#parto" };
+  const PALABRAS = { RAZAS: "#razas", RAZA: "#razas", TRUCO: "#truco", TRUCOS: "#truco", TIPOS: "#truco", PARTO: "#parto", PARTOS: "#parto" };
 
   const limpiar = (t) => t.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z]/g, "");
 
@@ -109,6 +109,73 @@
         pista.focus();
       }),
     );
+  }
+
+  // «Ejemplos: Holstein, Jersey…» del truco: lleva a las razas ya filtradas por ese tipo.
+  document.querySelectorAll("[data-ver-tipo]").forEach((a) =>
+    a.addEventListener("click", () => {
+      const boton = document.querySelector(`[data-filtro="${a.dataset.verTipo}"]`);
+      if (boton) boton.click();
+    }),
+  );
+
+  // Juego del truco: foto real → ¿leche, carne o doble propósito? El crédito sale de la ficha de la raza.
+  const juego = document.querySelector("[data-juego]");
+  if (juego) {
+    const RONDAS = [
+      { raza: "holstein", tipo: "leche", por: "Huesuda, en forma de cuña y con una ubre grande." },
+      { raza: "angus", tipo: "carne", por: "Un bloque: ancha, profunda y llena de músculo." },
+      { raza: "simmental", tipo: "doble", por: "Musculosa pero con buena ubre: está en el medio." },
+      { raza: "jersey", tipo: "leche", por: "Chica, angulosa y huesuda: toda su comida va a la leche." },
+      { raza: "charolais", tipo: "carne", por: "Enorme y musculosa: de las razas de carne más pesadas." },
+      { raza: "girolando", tipo: "leche", por: "Cruce de Holstein con Gyr: leche que aguanta el calor del trópico." },
+    ];
+    const NOMBRE = { leche: "de leche", carne: "de carne", doble: "doble propósito" };
+    const foto = juego.querySelector("[data-juego-foto]");
+    const credito = juego.querySelector("[data-juego-credito]");
+    const progreso = juego.querySelector("[data-juego-progreso]");
+    const resultado = juego.querySelector("[data-juego-resultado]");
+    const siguiente = juego.querySelector("[data-juego-siguiente]");
+    const opciones = juego.querySelectorAll("[data-respuesta]");
+    let ronda = 0;
+    let aciertos = 0;
+    const ficha = (raza) => document.querySelector(`.raza[data-raza="${raza}"]`);
+    const mostrar = () => {
+      const r = RONDAS[ronda];
+      const f = ficha(r.raza);
+      foto.src = `/ganadero/img/fotos/${r.raza}.webp`;
+      foto.alt = "Foto real de una vaca: adivina de qué tipo es";
+      credito.innerHTML = f ? f.querySelector(".raza__credito").innerHTML : "";
+      progreso.textContent = `Vaca ${ronda + 1} de ${RONDAS.length} · aciertos: ${aciertos}`;
+      resultado.textContent = "";
+      resultado.className = "juego__resultado";
+      opciones.forEach((b) => { b.disabled = false; b.removeAttribute("data-estado"); });
+      siguiente.hidden = true;
+    };
+    opciones.forEach((b) =>
+      b.addEventListener("click", () => {
+        const r = RONDAS[ronda];
+        const bien = b.dataset.respuesta === r.tipo;
+        if (bien) aciertos += 1;
+        const nombre = ficha(r.raza)?.querySelector("h3").textContent ?? r.raza;
+        opciones.forEach((o) => {
+          o.disabled = true;
+          if (o.dataset.respuesta === r.tipo) o.dataset.estado = "bien";
+          else if (o === b) o.dataset.estado = "mal";
+        });
+        resultado.className = `juego__resultado juego__resultado--${bien ? "bien" : "mal"}`;
+        resultado.textContent = `${bien ? "¡Correcto!" : "Casi."} Es ${nombre}, ${NOMBRE[r.tipo]}. ${r.por}`;
+        progreso.textContent = `Vaca ${ronda + 1} de ${RONDAS.length} · aciertos: ${aciertos}`;
+        siguiente.textContent = ronda + 1 < RONDAS.length ? "Siguiente vaca" : `Terminaste: ${aciertos} de ${RONDAS.length}. Jugar otra vez`;
+        siguiente.hidden = false;
+      }),
+    );
+    siguiente.addEventListener("click", () => {
+      ronda += 1;
+      if (ronda >= RONDAS.length) { ronda = 0; aciertos = 0; }
+      mostrar();
+    });
+    mostrar();
   }
 
   // Calculadora: parto = servicio + gestación; para un ternero por año (365 días) debe volver a preñarse

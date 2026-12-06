@@ -10,7 +10,7 @@
   <meta property="og:description" content="Fichas de razas, calculadoras y material de la serie con Bartolo y Luna." />
   <meta property="og:image" content="https://vetjb.com/ganadero/img/bartolo-luna.webp" />
   <link rel="icon" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/ganadero/ganadero.css?v=6" />
+  <link rel="stylesheet" href="/ganadero/ganadero.css?v=7" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -19,8 +19,9 @@
     <a class="marca" href="/ganadero/">Repositorio <b>Ganadero</b></a>
     <nav aria-label="Secciones del repositorio">
       <a href="#palabras">Palabras</a>
+      <a href="#truco">Truco</a>
       <a href="#razas">Razas</a>
-      <a href="#parto">Calculadora</a>
+      <a href="#parto">Parto</a>
       <a href="#episodios">Episodios</a>
     </nav>
   </header>
@@ -52,8 +53,74 @@
       </form>
       <ul class="palabras">
         <li><a href="#razas"><b>RAZAS</b><span>Ficha de las 11 razas de la serie</span></a></li>
+        <li><a href="#truco"><b>TRUCO</b><span>¿De leche, de carne o doble propósito? Guía y juego</span></a></li>
         <li><a href="#parto"><b>PARTO</b><span>Calculadora «un parto por año»</span></a></li>
       </ul>
+    </section>
+
+    <section id="truco" class="bloque">
+      <p class="etiqueta">Episodio 1 · Comenta TRUCO</p>
+      <h2>El truco: ¿de leche, de carne o doble propósito?</h2>
+      <p class="bloque__intro">Mírala de lado y fíjate en la forma del cuerpo. Las de leche mandan la comida a la ubre, y las de carne, al músculo. Por eso se ven tan distintas.</p>
+      <div class="tipos">
+        <article class="tipo tipo--leche">
+          <figure class="tipo__figura">
+            <img src="/ganadero/img/holstein.webp" alt="Holstein de perfil con un triángulo marcado sobre el cuerpo: forma de cuña" width="576" height="372" loading="lazy" />
+            <svg class="tipo__forma" viewBox="0 0 960 620" aria-hidden="true"><g transform="translate(30 23.6) scale(1.3636)"><path d="M452 96 L 92 58 L 150 330 Z" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="7" stroke-linejoin="round" /></g></svg>
+          </figure>
+          <h3><span class="tipo__n">1</span> De leche: una <b>cuña</b></h3>
+          <ul>
+            <li>Huesuda y angulosa: se le marcan la cadera, la columna y las costillas.</li>
+            <li>El cuerpo se ensancha hacia atrás, donde está la ubre.</li>
+            <li>Ubre grande y cuello largo y delgado.</li>
+          </ul>
+          <p class="tipo__ejemplos">Ejemplos: <a href="#razas" data-ver-tipo="leche">Holstein, Jersey, Pardo Suizo, Girolando</a></p>
+        </article>
+        <article class="tipo tipo--carne">
+          <figure class="tipo__figura">
+            <img src="/ganadero/img/angus.webp" alt="Angus de perfil con un rectángulo marcado sobre el cuerpo: forma de bloque" width="576" height="372" loading="lazy" />
+            <svg class="tipo__forma" viewBox="0 0 960 620" aria-hidden="true"><g transform="translate(30 23.6) scale(1.3636)"><path d="M84 52 L 512 52 L 512 296 L 84 296 Z" fill="#b8322a" fill-opacity="0.12" stroke="#b8322a" stroke-width="7" stroke-linejoin="round" /></g></svg>
+          </figure>
+          <h3><span class="tipo__n">2</span> De carne: un <b>bloque</b></h3>
+          <ul>
+            <li>Ancha y profunda: la línea del lomo y la de la panza van casi paralelas.</li>
+            <li>Mucho músculo en la pierna (el anca) y en el lomo.</li>
+            <li>Ubre chica: le alcanza para su ternero, no para vender leche.</li>
+          </ul>
+          <p class="tipo__ejemplos">Ejemplos: <a href="#razas" data-ver-tipo="carne">Angus, Hereford, Charolais, Brahman, Nelore</a></p>
+        </article>
+        <article class="tipo tipo--doble">
+          <figure class="tipo__figura">
+            <img src="/ganadero/img/simmental.webp" alt="Simmental de perfil con una forma intermedia marcada sobre el cuerpo" width="576" height="372" loading="lazy" />
+            <svg class="tipo__forma" viewBox="0 0 960 620" aria-hidden="true"><g transform="translate(30 23.6) scale(1.3636)"><path d="M506 84 L 88 56 L 104 312 L 492 278 Z" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="7" stroke-linejoin="round" /></g></svg>
+          </figure>
+          <h3><span class="tipo__n">3</span> Doble propósito: <b>en el medio</b></h3>
+          <ul>
+            <li>Tiene buen músculo, pero también buena ubre.</li>
+            <li>No es la mejor en leche ni en carne, pero rinde en las dos.</li>
+            <li>Útil si vendes leche y también los terneros.</li>
+          </ul>
+          <p class="tipo__ejemplos">Ejemplos: <a href="#razas" data-ver-tipo="doble">Simmental</a></p>
+        </article>
+      </div>
+      <p class="tipo__calor"><b>¿Tierra caliente?</b> Ahí rinden más los cruces con cebú: la Girolando para leche (Holstein + Gyr) y la Brahman o la Nelore para carne.</p>
+
+      <div class="juego" data-juego>
+        <h3>Practica: ¿de qué tipo es esta vaca?</h3>
+        <p class="juego__progreso" data-juego-progreso></p>
+        <figure class="juego__foto">
+          <img data-juego-foto alt="" width="900" height="600" />
+          <figcaption data-juego-credito></figcaption>
+        </figure>
+        <div class="juego__opciones" role="group" aria-label="Elige el tipo">
+          <button type="button" data-respuesta="leche">De leche</button>
+          <button type="button" data-respuesta="carne">De carne</button>
+          <button type="button" data-respuesta="doble">Doble propósito</button>
+        </div>
+        <p class="juego__resultado" data-juego-resultado role="status" aria-live="polite"></p>
+        <button type="button" class="boton boton--principal juego__siguiente" data-juego-siguiente hidden>Siguiente vaca</button>
+      </div>
+      <p class="raza__fuente">Fuentes: <a href="https://conservancy.umn.edu/bitstreams/5f272f81-7007-4ee0-86c2-ff94199c1965/download" target="_blank" rel="noopener noreferrer">Universidad de Minnesota, boletín de extensión sobre juzgamiento de ganado (1936)</a> · <a href="https://www.farms.com/news/dairy-vs-beef-cattle-do-looks-matter-218995.aspx" target="_blank" rel="noopener noreferrer">Farms.com: «Dairy vs. Beef Cattle – Do Looks Matter?»</a></p>
     </section>
 
     <section id="razas" class="bloque">
@@ -373,8 +440,8 @@
       <p class="bloque__intro">Cada episodio, en la red donde prefieras verlo. Los enlaces se van agregando a medida que se publican.</p>
       <ol class="episodios">
         <li class="episodio episodio--listo"><span>Ya publicado</span><b>Un parto por año</b><p>Por qué una vaca debe preñarse a los 82 días de parir.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
-        <li class="episodio"><span>Episodio 0 · Tráiler</span><b>Bartolo heredó 10 vacas… y no sabe nada</b><p>Bartolo empieza en la ganadería desde cero, con Luna. Qué vamos a aprender en la serie y el error que casi le cuesta la finca.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
-        <li class="episodio"><span>Episodio 1</span><b>¿Leche, carne o doble propósito?</b><p>El truco para reconocerlas de un vistazo: mírala de lado. Cuña con ubre grande, de leche; bloque, de carne; en medio, doble propósito.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+        <li class="episodio episodio--listo"><span>Episodio 0 · Tráiler · publicado</span><b>Bartolo heredó 10 vacas… y no sabe nada</b><p>Bartolo empieza en la ganadería desde cero, con Luna. Qué vamos a aprender en la serie y el error que casi le cuesta la finca.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+        <li class="episodio"><span>Episodio 1</span><b>¿Leche, carne o doble propósito?</b><p>El truco para reconocerlas de un vistazo: mírala de lado. Cuña con ubre grande, de leche; bloque, de carne; en medio, doble propósito. <a href="#truco">Comenta TRUCO: la guía y el juego están aquí.</a></p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
         <li class="episodio"><span>Próximamente · Episodio 2</span><b>Razas de leche: ¿cuál aguanta tu clima?</b><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
       </ol>
       <h3 class="redes__titulo">Sigue la serie</h3>
@@ -418,6 +485,6 @@
     <p>Material educativo de <a href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">@elranchodejuan_jo</a> · Juan José Bajaña, estudiante de Medicina Veterinaria (UTMACH).</p>
   </footer>
 
-  <script src="/ganadero/ganadero.js?v=3" defer></script>
+  <script src="/ganadero/ganadero.js?v=4" defer></script>
 </body>
 </html>
