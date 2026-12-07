@@ -10,7 +10,7 @@
   <meta property="og:description" content="Fichas de razas, calculadoras y material de la serie con Bartolo y Luna." />
   <meta property="og:image" content="https://vetjb.com/ganadero/img/bartolo-luna.webp" />
   <link rel="icon" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/ganadero/ganadero.css?v=7" />
+  <link rel="stylesheet" href="/ganadero/ganadero.css?v=8" />
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -20,6 +20,8 @@
     <nav aria-label="Secciones del repositorio">
       <a href="#palabras">Palabras</a>
       <a href="#truco">Truco</a>
+      <a href="#clima">Clima</a>
+      <a href="#ordeno">Ordeño</a>
       <a href="#razas">Razas</a>
       <a href="#parto">Parto</a>
       <a href="#episodios">Episodios</a>
@@ -54,6 +56,8 @@
       <ul class="palabras">
         <li><a href="#razas"><b>RAZAS</b><span>Ficha de las 11 razas de la serie</span></a></li>
         <li><a href="#truco"><b>TRUCO</b><span>¿De leche, de carne o doble propósito? Guía y juego</span></a></li>
+        <li><a href="#clima"><b>CLIMA</b><span>¿Qué vaca de leche aguanta tu clima? Y la calculadora de calor</span></a></li>
+        <li><a href="#ordeno"><b>ORDEÑO</b><span>La máquina de ordeño y el cronómetro de la rutina</span></a></li>
         <li><a href="#parto"><b>PARTO</b><span>Calculadora «un parto por año»</span></a></li>
       </ul>
     </section>
@@ -121,6 +125,122 @@
         <button type="button" class="boton boton--principal juego__siguiente" data-juego-siguiente hidden>Siguiente vaca</button>
       </div>
       <p class="raza__fuente">Fuentes: <a href="https://conservancy.umn.edu/bitstreams/5f272f81-7007-4ee0-86c2-ff94199c1965/download" target="_blank" rel="noopener noreferrer">Universidad de Minnesota, boletín de extensión sobre juzgamiento de ganado (1936)</a> · <a href="https://www.farms.com/news/dairy-vs-beef-cattle-do-looks-matter-218995.aspx" target="_blank" rel="noopener noreferrer">Farms.com: «Dairy vs. Beef Cattle – Do Looks Matter?»</a></p>
+    </section>
+
+    <section id="clima" class="bloque">
+      <p class="etiqueta">Episodio 2 · Comenta CLIMA</p>
+      <h2>¿Qué vaca de leche aguanta tu clima?</h2>
+      <p class="bloque__intro">Las razas de leche más famosas vienen de lugares fríos. Elige cómo es el clima de tu finca y te digo cuáles le van.</p>
+      <div class="climas" role="group" aria-label="Elige tu clima">
+        <button type="button" class="clima" data-clima="fresco" aria-pressed="false"><b>Fresco o de altura</b><span>Casi nunca hace calor fuerte</span></button>
+        <button type="button" class="clima" data-clima="templado" aria-pressed="false"><b>Templado</b><span>Días tibios y noches frescas</span></button>
+        <button type="button" class="clima" data-clima="caliente" aria-pressed="false"><b>Caliente</b><span>Pasa de 30 °C casi todos los días</span></button>
+      </div>
+      <div class="clima__resultado" data-clima-resultado role="status" aria-live="polite">
+        <p class="clima__vacio">Toca tu clima para ver las razas.</p>
+      </div>
+
+      <div class="ith" data-ith>
+        <h3>¿Tu vaca tiene calor? Calcula el índice de calor (ITH)</h3>
+        <p>El calor que siente una vaca depende de la temperatura y de la humedad juntas. Pon los dos datos de la hora más caliente del día.</p>
+        <form class="calculadora calculadora--ith" data-ith-form>
+          <label>Temperatura (°C)
+            <input type="number" name="temp" min="0" max="50" step="0.5" value="30" required />
+          </label>
+          <label>Humedad (%)
+            <input type="number" name="humedad" min="0" max="100" step="1" value="70" required />
+          </label>
+          <button class="boton boton--principal" type="submit">Calcular</button>
+        </form>
+        <div class="ith__resultado" data-ith-resultado hidden>
+          <b data-ith-valor></b>
+          <span data-ith-nivel></span>
+          <p data-ith-consejo></p>
+        </div>
+        <p class="nota">Desde un ITH de 68 las vacas de alta producción ya empiezan a sufrir: con 22 °C y 50 % de humedad ya se llega. Escala: menos de 68, sin estrés; 68 a 71, empieza; 72 a 79, leve; 80 a 89, moderado; 90 o más, severo.</p>
+      </div>
+
+      <div class="dos-columnas">
+        <div class="caja">
+          <h3>Señales de que tiene calor</h3>
+          <ul>
+            <li><b>Respira rápido:</b> más de 60 respiraciones por minuto (lo normal en reposo es de 40 a 60). Cuenta cuántas veces sube y baja el costado en 15 segundos y multiplica por 4.</li>
+            <li>Jadea con la boca abierta y babea.</li>
+            <li>Busca sombra y se queda junto al agua.</li>
+            <li>Come menos… y la leche baja <b>dos o más días después</b> del calor.</li>
+          </ul>
+        </div>
+        <div class="caja">
+          <h3>Qué hacer</h3>
+          <ul>
+            <li><b>Sombra:</b> es la forma más fácil y barata de enfriarla. Si no hay árboles, sirve una malla.</li>
+            <li><b>Agua de sobra y cerca:</b> con calor beben de un 20 a un 35 % más.</li>
+            <li><b>Ordeño y comida en las horas frescas:</b> temprano y al atardecer.</li>
+            <li><b>A largo plazo, la raza:</b> en tierra caliente, cruces como la Girolando (Holstein × Gyr).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="raza__fuente">Fuentes: <a href="https://extension.msstate.edu/publications/recognizing-heat-stress-dairy-cattle-how-visually-record-respiration-rate" target="_blank" rel="noopener noreferrer">Mississippi State: cómo contar la respiración</a> · <a href="https://edis.ifas.ufl.edu/publication/AN356/pdf" target="_blank" rel="noopener noreferrer">Universidad de Florida (IFAS): ITH y respiración</a> · <a href="https://animalscience.tamu.edu/wp-content/uploads/sites/4/2023/08/heatstress3.pdf" target="_blank" rel="noopener noreferrer">Texas A&amp;M: escala del ITH</a> · <a href="https://extension.psu.edu/heat-stress-and-the-often-forgotten-heifers" target="_blank" rel="noopener noreferrer">Penn State: agua con calor</a> · <a href="https://fieldreport.caes.uga.edu/publications/B1426/management-strategies-to-reduce-heat-stress-prevent-mastitis-and-improve-milk-quality-in-dairy-cows-and-heifers/" target="_blank" rel="noopener noreferrer">Universidad de Georgia: la sombra</a> · <a href="https://en.wikipedia.org/wiki/Girolando" target="_blank" rel="noopener noreferrer">Girolando (5/8 Holstein, 3/8 Gyr; cerca del 80 % de la leche de Brasil sale de estos cruces)</a></p>
+    </section>
+
+    <section id="ordeno" class="bloque">
+      <p class="etiqueta">Episodio 3 · Comenta ORDEÑO</p>
+      <h2>La máquina de ordeño: cómo funciona y la rutina</h2>
+      <p class="bloque__intro">Bartolo conectó su máquina nueva y la vaca no soltó la leche. La máquina no estaba dañada: le faltó preparar la ubre.</p>
+      <div class="dos-columnas">
+        <div class="caja">
+          <h3>Las partes</h3>
+          <dl class="partes">
+            <div><dt>Pezonera</dt><dd>la goma donde entra el pezón; se abre y se cierra.</dd></div>
+            <div><dt>Vaso</dt><dd>el tubo de metal que cubre la pezonera.</dd></div>
+            <div><dt>Colector</dt><dd>junta la leche de los cuatro vasos.</dd></div>
+            <div><dt>Mangueras</dt><dd>una lleva la leche; la otra, el pulso.</dd></div>
+            <div><dt>Bomba de vacío</dt><dd>saca el aire: unos 40 a 50 kilopascales de vacío abren el canal del pezón.</dd></div>
+            <div><dt>Pulsador</dt><dd>alterna aire y vacío unas 60 veces por minuto: 60 % del tiempo ordeña y 40 % masajea, para que la sangre vuelva a circular.</dd></div>
+          </dl>
+        </div>
+        <div class="caja">
+          <h3>Errores que se pagan caro</h3>
+          <ul>
+            <li><b>Poner la unidad de una:</b> la vaca todavía no soltó la leche (la oxitocina llega a su pico como al minuto de tocar la ubre).</li>
+            <li><b>Unidad torcida:</b> entra aire y la pezonera resbala.</li>
+            <li><b>Ordeñar de más:</b> daña la punta del pezón.</li>
+            <li><b>No sellar:</b> el canal queda abierto unos 30 minutos y entran bacterias.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rutina" data-rutina>
+        <h3>Cronómetro de la rutina</h3>
+        <p>Toca «Empezar» cuando toques la ubre para despuntar. El cronómetro te avisa cuándo poner la unidad: entre los 60 y los 90 segundos.</p>
+        <div class="rutina__reloj">
+          <b data-rutina-seg>0 s</b>
+          <div class="rutina__barra" aria-hidden="true"><span class="rutina__zona"></span><span class="rutina__aguja" data-rutina-aguja></span></div>
+          <p class="rutina__estado" data-rutina-estado role="status" aria-live="polite">Listo para empezar.</p>
+        </div>
+        <div class="rutina__botones">
+          <button type="button" class="boton boton--principal" data-rutina-iniciar>Empezar</button>
+          <button type="button" class="boton" data-rutina-reiniciar>Reiniciar</button>
+        </div>
+        <ol class="pasos">
+          <li data-paso-rutina="1"><b>Despunte:</b> saca los primeros chorros a un tazón de fondo oscuro. Si ves grumos, agua o sangre, esa vaca va al final.</li>
+          <li data-paso-rutina="2"><b>Presellado:</b> desinfectante en cada pezón; déjalo actuar unos 30 segundos.</li>
+          <li data-paso-rutina="3"><b>Secar:</b> una toalla por vaca (nunca la misma para todas).</li>
+          <li data-paso-rutina="4"><b>Colocar la unidad:</b> entre 60 y 90 segundos después de tocar la ubre, recta y sin que entre aire.</li>
+          <li data-paso-rutina="5"><b>Retirar:</b> cuando baje el flujo, cortando primero el vacío.</li>
+          <li data-paso-rutina="6"><b>Sellar:</b> sumerge cada pezón en sellador al terminar.</li>
+        </ol>
+      </div>
+
+      <div class="caja">
+        <h3>El cuidado del equipo</h3>
+        <ul>
+          <li>Lávalo después de cada ordeño: detergente alcalino caliente y luego un enjuague ácido.</li>
+          <li>Cambia las pezoneras cada 2500 ordeños o cada seis meses.</li>
+          <li>Enfría la leche a 4 °C lo antes posible.</li>
+        </ul>
+      </div>
+      <p class="raza__fuente">Fuentes: <a href="https://www.fao.org/3/T0218E/T0218E02.htm" target="_blank" rel="noopener noreferrer">FAO: ordeño mecánico</a> · <a href="https://dairy.osu.edu/newsletter/buckeye-dairy-news/volume-6-issue-1/milking-machines-and-milk-quality" target="_blank" rel="noopener noreferrer">Ohio State: pulsación</a> · <a href="https://extension.psu.edu/standard-operating-procedure-for-the-milking-facility" target="_blank" rel="noopener noreferrer">Penn State: rutina de ordeño</a> · <a href="https://edis.ifas.ufl.edu/publication/AN369/pdf" target="_blank" rel="noopener noreferrer">Universidad de Florida: oxitocina</a> · <a href="https://www.nadis.org.uk/disease-a-z/cattle/mastitis/mastitis-part-9-the-milking-machine/" target="_blank" rel="noopener noreferrer">NADIS: errores con la máquina</a> · <a href="https://ahdb.org.uk/knowledge-library/dairy-cow-milking-teat-cup-liners" target="_blank" rel="noopener noreferrer">AHDB: pezoneras</a></p>
     </section>
 
     <section id="razas" class="bloque">
@@ -442,7 +562,9 @@
         <li class="episodio episodio--listo"><span>Ya publicado</span><b>Un parto por año</b><p>Por qué una vaca debe preñarse a los 82 días de parir.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
         <li class="episodio episodio--listo"><span>Episodio 0 · Tráiler · publicado</span><b>Bartolo heredó 10 vacas… y no sabe nada</b><p>Bartolo empieza en la ganadería desde cero, con Luna. Qué vamos a aprender en la serie y el error que casi le cuesta la finca.</p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
         <li class="episodio"><span>Episodio 1</span><b>¿Leche, carne o doble propósito?</b><p>El truco para reconocerlas de un vistazo: mírala de lado. Cuña con ubre grande, de leche; bloque, de carne; en medio, doble propósito. <a href="#truco">Comenta TRUCO: la guía y el juego están aquí.</a></p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
-        <li class="episodio"><span>Próximamente · Episodio 2</span><b>Razas de leche: ¿cuál aguanta tu clima?</b><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+        <li class="episodio"><span>Episodio 2</span><b>Razas de leche: ¿cuál aguanta tu clima?</b><p>La Holstein de Bartolo casi no da leche al mediodía. Cómo saber si tu vaca tiene calor y qué razas aguantan la tierra caliente. <a href="#clima">Comenta CLIMA: la guía y la calculadora están aquí.</a></p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+        <li class="episodio"><span>Episodio 3</span><b>Bartolo se compró una máquina de ordeño</b><p>Cómo funciona por dentro (en 3D) y la rutina de 6 pasos que le faltó a Bartolo. <a href="#ordeno">Comenta ORDEÑO: la guía y el cronómetro están aquí.</a></p><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+        <li class="episodio"><span>Próximamente · Episodio 4</span><b>La leche salió con grumos: ¿mastitis?</b><div class="redes" aria-label="Ver el episodio en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
       </ol>
       <h3 class="redes__titulo">Sigue la serie</h3>
       <div class="redes redes--grandes">
@@ -485,6 +607,6 @@
     <p>Material educativo de <a href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">@elranchodejuan_jo</a> · Juan José Bajaña, estudiante de Medicina Veterinaria (UTMACH).</p>
   </footer>
 
-  <script src="/ganadero/ganadero.js?v=4" defer></script>
+  <script src="/ganadero/ganadero.js?v=5" defer></script>
 </body>
 </html>
