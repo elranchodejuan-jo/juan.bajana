@@ -149,3 +149,62 @@ test('«Ejemplos» del truco filtra las razas por ese tipo', () => {
   const visibles = [...w.document.querySelectorAll('.raza')].filter((r) => !r.hidden).map((r) => r.dataset.raza);
   assert.ok(visibles.includes('angus') && !visibles.includes('holstein'));
 });
+
+test('CLIMA y ORDEÑO llevan a sus secciones (con o sin Ñ)', () => {
+  const w = cargar();
+  const form = w.document.querySelector('[data-buscador]');
+  for (const [palabra, destino] of [['clima', '#clima'], ['ORDEÑO', '#ordeno'], ['ordeno', '#ordeno']]) {
+    form.elements.namedItem('palabra').value = palabra;
+    enviar(w, form);
+    assert.equal(w.location.hash, destino);
+  }
+});
+
+test('clima: al elegir tierra caliente salen Girolando, Gyr y Jersey con su dibujo', async () => {
+  const w = cargar();
+  w.document.querySelector('[data-clima="caliente"]').click();
+  const items = [...w.document.querySelectorAll('.clima__razas li')];
+  assert.deepEqual(items.map((li) => li.querySelector('b').textContent), ['Girolando', 'Gyr', 'Jersey']);
+  for (const img of w.document.querySelectorAll('.clima__razas img')) {
+    await readFile(new URL('..' + img.getAttribute('src'), import.meta.url));
+  }
+  assert.equal(w.document.querySelector('[data-clima="caliente"]').getAttribute('aria-pressed'), 'true');
+  assert.match(w.document.querySelector('.clima__ojo').textContent, /Holstein/);
+});
+
+test('ITH: 22 °C con 50 % de humedad da 68 (empieza el estrés); 38 °C con 80 % es severo', () => {
+  const w = cargar();
+  const form = w.document.querySelector('[data-ith-form]');
+  const res = w.document.querySelector('[data-ith-resultado]');
+  form.elements.namedItem('temp').value = '22';
+  form.elements.namedItem('humedad').value = '50';
+  enviar(w, form);
+  assert.equal(res.hidden, false);
+  assert.equal(res.querySelector('[data-ith-valor]').textContent, 'ITH 68');
+  assert.equal(res.querySelector('[data-ith-nivel]').textContent, 'Empieza el estrés');
+  form.elements.namedItem('temp').value = '38';
+  form.elements.namedItem('humedad').value = '80';
+  enviar(w, form);
+  assert.equal(res.querySelector('[data-ith-nivel]').textContent, 'Estrés severo');
+});
+
+test('cronómetro de ordeño: antes de 60 s prepara, entre 60 y 90 s coloca, después es tarde', async () => {
+  const w = cargar();
+  const rutina = w.document.querySelector('[data-rutina]');
+  const espera = () => new Promise((r) => setTimeout(r, 400));
+  let ahora = 1_000_000;
+  w.Date.now = () => ahora;
+  rutina.querySelector('[data-rutina-iniciar]').click();
+  assert.equal(rutina.dataset.fase, 'prepara');
+  assert.ok(rutina.querySelector('[data-paso-rutina="1"]').classList.contains('paso--ahora'));
+  ahora += 70_000;
+  await espera();
+  assert.equal(rutina.dataset.fase, 'coloca');
+  assert.ok(rutina.querySelector('[data-paso-rutina="4"]').classList.contains('paso--ahora'));
+  ahora += 30_000;
+  await espera();
+  assert.equal(rutina.dataset.fase, 'tarde');
+  rutina.querySelector('[data-rutina-reiniciar]').click();
+  assert.equal(rutina.dataset.fase, '');
+  assert.equal(rutina.querySelector('[data-rutina-seg]').textContent, '0 s');
+});

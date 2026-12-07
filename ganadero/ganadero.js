@@ -1,9 +1,13 @@
-// Repositorio Ganadero: buscador de palabras, juego del truco, filtro y visor de razas, y calculadora «un parto por año».
+// Repositorio Ganadero: buscador de palabras, juego del truco, clima (razas + índice de calor), cronómetro de ordeño,
+// filtro y visor de razas, y calculadora «un parto por año».
 (() => {
   const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Palabra del video → sección. Para agregar una nueva, súmala aquí y en la lista de .palabras del HTML.
-  const PALABRAS = { RAZAS: "#razas", RAZA: "#razas", TRUCO: "#truco", TRUCOS: "#truco", TIPOS: "#truco", PARTO: "#parto", PARTOS: "#parto" };
+  const PALABRAS = {
+    RAZAS: "#razas", RAZA: "#razas", TRUCO: "#truco", TRUCOS: "#truco", TIPOS: "#truco", PARTO: "#parto", PARTOS: "#parto",
+    CLIMA: "#clima", CLIMAS: "#clima", CALOR: "#clima", ORDENO: "#ordeno", ORDENA: "#ordeno", MAQUINA: "#ordeno",
+  };
 
   const limpiar = (t) => t.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z]/g, "");
 
@@ -176,6 +180,139 @@
       mostrar();
     });
     mostrar();
+  }
+
+  // Clima (ep. 2): eliges tu clima y salen las razas de leche que le van, con su dibujo de la serie.
+  const CLIMAS = {
+    fresco: {
+      razas: [
+        ["holstein", "Holstein", "La que más leche da. Aquí rinde al máximo, si come bien."],
+        ["jersey", "Jersey", "Más pequeña; leche con mucha grasa."],
+        ["pardo", "Pardo Suizo", "Viene de los Alpes."],
+      ],
+      ojo: "Aun en clima fresco, dale sombra y agua en los días de sol fuerte.",
+    },
+    templado: {
+      razas: [
+        ["jersey", "Jersey", "Suele aguantar el calor mejor que la Holstein."],
+        ["holstein", "Holstein", "Sí, pero con sombra y mucha agua en los días calurosos."],
+        ["girolando", "Girolando", "Si los veranos son fuertes."],
+      ],
+      ojo: "Vigila la respiración en las tardes calurosas: más de 60 por minuto es calor.",
+    },
+    caliente: {
+      razas: [
+        ["girolando", "Girolando", "Cruce de Holstein y Gyr: leche con aguante. En Brasil, cerca del 80 % de la leche sale de estos cruces."],
+        ["gyr", "Gyr", "Cebú de la India: más glándulas de sudor y pelo corto. Aguanta el sol, pero da menos leche."],
+        ["jersey", "Jersey", "De las europeas, la que mejor lo lleva."],
+      ],
+      ojo: "¿Una Holstein en tierra caliente? Solo con sombra, mucha agua y ordeño en las horas frescas, como la de Bartolo.",
+    },
+  };
+  const climas = document.querySelectorAll("[data-clima]");
+  const climaRes = document.querySelector("[data-clima-resultado]");
+  if (climaRes) {
+    climas.forEach((boton) =>
+      boton.addEventListener("click", () => {
+        const c = CLIMAS[boton.dataset.clima];
+        climas.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+        climaRes.replaceChildren();
+        const lista = document.createElement("ol");
+        lista.className = "clima__razas";
+        c.razas.forEach(([id, nombre, por]) => {
+          const li = document.createElement("li");
+          const img = document.createElement("img");
+          img.src = `/ganadero/img/${id}.webp`;
+          img.alt = `${nombre}, dibujo de la serie`;
+          img.width = 192;
+          img.height = 124;
+          img.loading = "lazy";
+          const b = document.createElement("b");
+          b.textContent = nombre;
+          const p = document.createElement("p");
+          p.textContent = por;
+          li.append(img, b, p);
+          lista.append(li);
+        });
+        const ojo = document.createElement("p");
+        ojo.className = "clima__ojo";
+        ojo.textContent = c.ojo;
+        climaRes.append(lista, ojo);
+      }),
+    );
+  }
+
+  // Índice de temperatura y humedad (ITH): ITH = (1,8·T + 32) − (0,55 − 0,0055·HR)·(1,8·T − 26).
+  const ith = document.querySelector("[data-ith-form]");
+  const ithRes = document.querySelector("[data-ith-resultado]");
+  if (ith && ithRes) {
+    const NIVELES = [
+      [68, "Sin estrés por calor", "Bien. Igual, que no le falten agua ni sombra."],
+      [72, "Empieza el estrés", "Las vacas de alta producción ya lo sienten: sombra y agua de sobra."],
+      [80, "Estrés leve", "Respira más rápido y come menos. Sombra, agua y ordeño en las horas frescas."],
+      [90, "Estrés moderado", "Baja la leche. Además de sombra y agua, ventiladores o aspersores si los tienes."],
+      [Infinity, "Estrés severo", "Peligro para la vaca: enfríala ya y llama a tu veterinario si jadea con la boca abierta."],
+    ];
+    ith.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = Number(ith.elements.namedItem("temp").value);
+      const hr = Number(ith.elements.namedItem("humedad").value);
+      if (!Number.isFinite(t) || !Number.isFinite(hr)) return;
+      const valor = Math.round(1.8 * t + 32 - (0.55 - 0.0055 * hr) * (1.8 * t - 26)); // el nivel sale del número que se muestra
+      const [, nivel, consejo] = NIVELES.find(([tope]) => valor < tope);
+      ithRes.querySelector("[data-ith-valor]").textContent = `ITH ${valor}`;
+      ithRes.querySelector("[data-ith-nivel]").textContent = nivel;
+      ithRes.querySelector("[data-ith-consejo]").textContent = consejo;
+      ithRes.dataset.nivel = String(NIVELES.findIndex(([tope]) => valor < tope));
+      ithRes.hidden = false;
+    });
+  }
+
+  // Cronómetro de la rutina de ordeño (ep. 3): la unidad va entre 60 y 90 s después de tocar la ubre.
+  const rutina = document.querySelector("[data-rutina]");
+  if (rutina) {
+    const seg = rutina.querySelector("[data-rutina-seg]");
+    const aguja = rutina.querySelector("[data-rutina-aguja]");
+    const estado = rutina.querySelector("[data-rutina-estado]");
+    const iniciar = rutina.querySelector("[data-rutina-iniciar]");
+    const pasos = rutina.querySelectorAll("[data-paso-rutina]");
+    const TOPE = 120;
+    let desde = null;
+    let reloj = null;
+    const marcarPaso = (n) => pasos.forEach((p) => p.classList.toggle("paso--ahora", Number(p.dataset.pasoRutina) === n));
+    const pintar = () => {
+      const s = desde === null ? 0 : Math.floor((Date.now() - desde) / 1000);
+      seg.textContent = `${s} s`;
+      aguja.style.left = `${(Math.min(s, TOPE) / TOPE) * 100}%`;
+      rutina.dataset.fase = desde === null ? "" : s < 60 ? "prepara" : s <= 90 ? "coloca" : "tarde";
+      if (desde === null) return;
+      if (s < 60) {
+        estado.textContent = "Despunta, presella y seca. Todavía no pongas la unidad.";
+        marcarPaso(s < 20 ? 1 : s < 45 ? 2 : 3);
+      } else if (s <= 90) {
+        estado.textContent = "¡Ahora! Coloca la unidad.";
+        marcarPaso(4);
+      } else {
+        estado.textContent = "Pasaron los 90 s: colócala ya. La próxima vez, un poco antes.";
+        marcarPaso(4);
+      }
+    };
+    iniciar.addEventListener("click", () => {
+      desde = Date.now();
+      iniciar.textContent = "Volver a empezar";
+      if (reloj) clearInterval(reloj);
+      reloj = setInterval(pintar, 250);
+      pintar();
+    });
+    rutina.querySelector("[data-rutina-reiniciar]").addEventListener("click", () => {
+      if (reloj) clearInterval(reloj);
+      reloj = null;
+      desde = null;
+      iniciar.textContent = "Empezar";
+      estado.textContent = "Listo para empezar.";
+      marcarPaso(0);
+      pintar();
+    });
   }
 
   // Calculadora: parto = servicio + gestación; para un ternero por año (365 días) debe volver a preñarse

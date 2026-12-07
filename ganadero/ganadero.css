@@ -147,8 +147,10 @@ body.con-visor { overflow: hidden; }
 .visor__pista-texto { margin: 0; padding: 0 16px 14px; text-align: center; font-weight: 700; color: var(--verde); font-size: 0.9rem; }
 .visor__pista-texto[hidden] { display: block; visibility: hidden; }
 @media (max-width: 640px) {
-  .cabecera nav { gap: 0; }
-  .cabecera nav a { padding: 8px 7px; font-size: 0.86rem; }
+  .cabecera nav { gap: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cabecera nav::-webkit-scrollbar { display: none; }
+  .cabecera nav a { padding: 8px 7px; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0; }
+  .partes div { grid-template-columns: 7em 1fr; }
   .bloque { scroll-margin-top: 104px; }
   .visor { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
   .visor__pista { flex: 1; align-items: center; }
@@ -195,6 +197,60 @@ body.con-visor { overflow: hidden; }
 .juego__resultado--bien { color: var(--verde); }
 .juego__resultado--mal { color: var(--rojo); }
 .juego__siguiente[hidden] { display: none; }
+
+/* Clima (ep. 2) */
+.climas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0 12px; }
+.clima { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px 16px; border-radius: var(--radio); border: 2px solid var(--borde); background: var(--papel); font-family: inherit; color: var(--texto); cursor: pointer; text-align: left; }
+.clima b { font-size: 1.08rem; }
+.clima span { font-size: 0.88rem; color: var(--suave); }
+.clima[aria-pressed="true"] { border-color: var(--verde); background: var(--verde-claro); }
+.clima:focus-visible { outline: 3px solid var(--paja); outline-offset: 2px; }
+.clima__resultado { min-height: 60px; }
+.clima__vacio { color: var(--suave); }
+.clima__razas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: c; }
+.clima__razas li { position: relative; padding: 12px 14px; background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); counter-increment: c; }
+.clima__razas li::before { content: counter(c); position: absolute; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.clima__razas img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 620; object-fit: contain; }
+.clima__razas b { font-size: 1.1rem; }
+.clima__razas p { margin: 4px 0 0; font-size: 0.93rem; color: var(--suave); }
+.clima__ojo { margin: 12px 0 0; padding: 12px 16px; border-radius: var(--radio); background: #fdf3df; }
+.ith { margin: 24px 0 8px; padding: 18px; background: var(--papel); border: 2px solid #d97706; border-radius: var(--radio); }
+.ith h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.ith > p { margin: 4px 0; }
+.calculadora--ith { margin: 12px 0; padding: 0; border: 0; }
+.calculadora--ith label { flex: 1 1 140px; }
+.ith__resultado { display: grid; gap: 2px; padding: 14px 18px; border-radius: var(--radio); background: var(--verde-claro); }
+.ith__resultado[hidden] { display: none; }
+.ith__resultado b { font-size: 1.6rem; }
+.ith__resultado span { font-weight: 700; }
+.ith__resultado p { margin: 4px 0 0; }
+.ith__resultado[data-nivel="1"], .ith__resultado[data-nivel="2"] { background: #fdf3df; }
+.ith__resultado[data-nivel="3"], .ith__resultado[data-nivel="4"] { background: #fbe4e2; color: var(--rojo); }
+.dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+.caja { padding: 14px 18px; background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.caja h3 { margin: 4px 0 8px; font-size: 1.15rem; }
+.caja ul { margin: 0; padding-left: 20px; }
+.caja li { margin: 5px 0; }
+
+/* Ordeño (ep. 3) */
+.partes { margin: 0; display: grid; gap: 6px; }
+.partes div { display: grid; grid-template-columns: 8.5em 1fr; gap: 8px; }
+.partes dt { font-weight: 700; }
+.partes dd { margin: 0; }
+.rutina { margin: 18px 0; padding: 18px; background: var(--papel); border: 2px solid #7c3aed; border-radius: var(--radio); }
+.rutina h3 { margin: 0 0 6px; font-size: 1.25rem; }
+.rutina__reloj { margin: 12px 0; text-align: center; }
+.rutina__reloj b { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+.rutina__barra { position: relative; height: 18px; margin: 8px auto; max-width: 520px; border-radius: 9px; background: #e5e7eb; }
+.rutina__zona { position: absolute; left: 50%; width: 25%; top: 0; bottom: 0; background: var(--verde); border-radius: 4px; }
+.rutina__aguja { position: absolute; left: 0; top: -6px; width: 6px; height: 30px; margin-left: -3px; border-radius: 3px; background: var(--texto); }
+.rutina__estado { min-height: 1.5em; font-weight: 700; }
+.rutina[data-fase="coloca"] .rutina__estado { color: var(--verde); }
+.rutina[data-fase="tarde"] .rutina__estado { color: var(--rojo); }
+.rutina__botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pasos { margin: 16px 0 0; padding-left: 24px; }
+.pasos li { margin: 6px 0; padding: 6px 10px; border-radius: 10px; }
+.pasos li.paso--ahora { background: #ede9fe; outline: 2px solid #7c3aed; }
 
 .calculadora { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 20px 0; padding: 20px; background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); }
 .calculadora label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; flex: 1 1 220px; }
