@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mascotas con Luna · Plan de fin de año para perros y gatos</title>
+  <meta name="description" content="El plan para que tu perro y tu gato pasen tranquilos la noche de fin de año: lista para marcar e imprimir, señales de miedo y qué hacer si se come un petardo." />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:title" content="Mascotas con Luna · Plan de fin de año" />
+  <meta property="og:description" content="Pirotecnia y mascotas: la lista para la noche del 31, las señales de miedo y qué hacer si se come un petardo." />
+  <meta property="og:image" content="https://vetjb.com/mascotas/img/luna-mota.webp" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/mascotas/mascotas.css?v=1" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="/mascotas/">Mascotas con <b>Luna</b></a>
+    <nav aria-label="Secciones">
+      <a href="#palabras">Palabras</a>
+      <a href="#calma">Plan del 31</a>
+      <a href="#senales">Señales</a>
+      <a href="#petardo">Petardo</a>
+      <a href="#videos">Videos</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="portada__texto">
+        <p class="etiqueta">Serie · Mascotas con Luna</p>
+        <h1>Lo que te prometimos en el video, está aquí.</h1>
+        <p>Luna es la perrita de Bartolo y Mota es la gata de la finca. Con ellas aprendemos a cuidar a los perros y gatos de la casa, con datos de veterinarios y sus fuentes.</p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#calma">Ver el plan de fin de año</a>
+          <a class="boton" href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">Ver los videos en Instagram</a>
+        </div>
+      </div>
+      <img class="portada__mascotas" src="/mascotas/img/luna-mota.webp" alt="Luna, una perrita color caramelo con pañoleta roja, sentada junto a Mota, una gata blanca con manchas grises" width="640" height="411" />
+    </section>
+
+    <section id="palabras" class="bloque">
+      <h2>¿Comentaste una palabra?</h2>
+      <p class="bloque__intro">Escríbela aquí y te llevo directo a lo que te prometimos.</p>
+      <form class="buscador" data-buscador>
+        <label for="palabra">Palabra del video</label>
+        <div class="buscador__fila">
+          <input id="palabra" name="palabra" type="text" placeholder="Ej.: CALMA" autocomplete="off" autocapitalize="characters" />
+          <button class="boton boton--principal" type="submit">Ir</button>
+        </div>
+        <p class="buscador__estado" data-estado role="status" aria-live="polite"></p>
+      </form>
+      <ul class="palabras">
+        <li><a href="#calma"><b>CALMA</b><span>El plan de fin de año para perros y gatos (para marcar e imprimir)</span></a></li>
+      </ul>
+    </section>
+
+    <section id="calma" class="bloque">
+      <p class="etiqueta">Especial de fin de año · Comenta CALMA</p>
+      <h2>El plan para la noche del 31</h2>
+      <p class="bloque__intro">Casi la mitad de los perros le tiene miedo a algún ruido fuerte, y los fuegos artificiales son los que más asustan. Los gatos oyen sonidos todavía más agudos. El mayor peligro no es el ruido: es que se escapen asustados. Marca cada paso a medida que lo cumples: tu lista se guarda en este teléfono.</p>
+
+      <div class="plan" data-plan>
+        <div class="plan__cabeza">
+          <p class="plan__progreso" data-plan-progreso role="status" aria-live="polite">0 de 0 listos</p>
+          <div class="plan__barra" aria-hidden="true"><span data-plan-barra></span></div>
+          <div class="plan__botones">
+            <button type="button" class="boton" data-plan-imprimir>Imprimir la lista</button>
+            <button type="button" class="boton boton--suave" data-plan-borrar>Desmarcar todo</button>
+          </div>
+        </div>
+
+        <fieldset class="plan__grupo">
+          <legend>Días antes</legend>
+          <label><input type="checkbox" data-paso="placa" /> <span><b>Placa con tu teléfono</b> puesta en el collar.</span></label>
+          <label><input type="checkbox" data-paso="microchip" /> <span><b>Microchip</b> con tus datos al día (si lo tiene, revisa que el registro tenga tu número actual).</span></label>
+          <label><input type="checkbox" data-paso="veterinario" /> <span><b>Veterinario con tiempo</b> si cada año entra en pánico: hay tratamientos, pero se planifican antes.</span></label>
+          <label><input type="checkbox" data-paso="escondite" /> <span><b>Su escondite</b>: su cama o una caja en un cuarto interior. Para el gato, un lugar alto y otro cerrado.</span></label>
+        </fieldset>
+
+        <fieldset class="plan__grupo">
+          <legend>El 31, antes de que empiecen</legend>
+          <label><input type="checkbox" data-paso="paseo" /> <span><b>Paseo temprano</b>, con luz de día, y que se canse jugando.</span></label>
+          <label><input type="checkbox" data-paso="comida" /> <span><b>Comida y agua</b> temprano (y la caja de arena del gato a mano).</span></label>
+          <label><input type="checkbox" data-paso="adentro" /> <span><b>Adentro</b>: el perro y el gato dentro de la casa, nunca amarrados en el patio.</span></label>
+          <label><input type="checkbox" data-paso="cerrar" /> <span><b>Puertas y ventanas cerradas</b> y <b>cortinas corridas</b>.</span></label>
+          <label><input type="checkbox" data-paso="musica" /> <span><b>Música o la tele</b> a volumen normal, para tapar el ruido.</span></label>
+        </fieldset>
+
+        <fieldset class="plan__grupo">
+          <legend>Durante los fuegos</legend>
+          <label><input type="checkbox" data-paso="acompana" /> <span><b>Quédate con él</b> y consuélalo si lo busca: consolarlo no le aumenta el miedo.</span></label>
+          <label><input type="checkbox" data-paso="dejalo" /> <span>Si se mete en su escondite, <b>déjalo</b>: no lo saques a la fuerza.</span></label>
+          <label><input type="checkbox" data-paso="noregano" /> <span><b>No lo regañes</b> si tiembla, ladra o se orina: tiene miedo, no se porta mal.</span></label>
+          <label><input type="checkbox" data-paso="nopastillas" /> <span><b>Nunca le des tus pastillas</b> ni calmantes de personas.</span></label>
+        </fieldset>
+
+        <fieldset class="plan__grupo">
+          <legend>El 1 de enero</legend>
+          <label><input type="checkbox" data-paso="recoger" /> <span><b>Revisa el patio y la calle</b> antes de sacarlo: recoge restos de petardos y cohetes.</span></label>
+        </fieldset>
+      </div>
+
+      <div class="mitos" aria-label="Lo que sí y lo que no">
+        <p class="mito mito--si"><b>Sí:</b> consolarlo. El miedo es una emoción; acariciarlo no lo «malcría».</p>
+        <p class="mito mito--no"><b>No:</b> regañarlo, amarrarlo afuera ni sacarlo a ver los fuegos.</p>
+        <p class="mito mito--no"><b>No:</b> darle pastillas para personas. Los medicamentos humanos son la primera causa de intoxicación en mascotas.</p>
+      </div>
+    </section>
+
+    <section id="senales" class="bloque">
+      <h2>Las señales de miedo</h2>
+      <p class="bloque__intro">Si las ves, no esperes al próximo año: habla con tu veterinario.</p>
+      <div class="dos-columnas">
+        <div class="caja caja--perro">
+          <h3>En el perro</h3>
+          <ul>
+            <li>Tiembla.</li>
+            <li>Jadea aunque no haga calor.</li>
+            <li>Se esconde o se pega a ti.</li>
+            <li>Da vueltas, no se queda quieto.</li>
+            <li>Intenta escapar (rasca puertas, salta cercas).</li>
+            <li>Ladra o gime, babea, o se orina o defeca adentro.</li>
+          </ul>
+        </div>
+        <div class="caja caja--gato">
+          <h3>En el gato</h3>
+          <ul>
+            <li>Se esconde o busca un lugar alto.</li>
+            <li>Come o bebe menos de lo normal.</li>
+            <li>Pupilas muy grandes y orejas hacia los lados.</li>
+            <li>Da vueltas o está inquieto.</li>
+            <li>Deja de usar su caja de arena.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="petardo" class="bloque">
+      <p class="etiqueta etiqueta--alerta">Lo que te prometimos al final del video</p>
+      <h2>¿Se comió un petardo?</h2>
+      <p class="bloque__intro">Aunque no esté encendido, un petardo tiene sustancias tóxicas, como nitrato de potasio, arsénico y otros metales pesados. Los restos de los fuegos ya usados también son peligrosos.</p>
+      <ol class="pasos-petardo">
+        <li><b>Llévalo al veterinario de inmediato</b>, aunque se vea bien: el vómito y la diarrea pueden aparecer hasta 10 horas después.</li>
+        <li><b>No le provoques el vómito por tu cuenta</b> ni le des remedios caseros. Haz solo lo que te indique tu veterinario.</li>
+        <li><b>Lleva el empaque o los restos</b> y cuenta qué comió, cuánto y a qué hora.</li>
+        <li>Si tiene <b>quemaduras</b> en la boca o las patas (por un petardo encendido), también es una urgencia.</li>
+      </ol>
+      <p class="nota">Lo que haga falta depende del tipo de petardo y de la cantidad: por eso lo decide el veterinario.</p>
+    </section>
+
+    <section id="videos" class="bloque">
+      <h2>Videos de la serie</h2>
+      <ol class="episodios">
+        <li class="episodio"><span>Especial de fin de año</span><b>¿Tu perro sufre con la pirotecnia?</b><p>Luna se esconde bajo la mesa y Mota sube al estante. El plan de 5 pasos para esa noche y qué hacer si se come un petardo. <a href="#calma">Comenta CALMA: el plan está aquí.</a></p><div class="redes" aria-label="Ver el video en redes"><span class="red red--pronto">Instagram · pronto</span><span class="red red--pronto">Facebook · pronto</span><span class="red red--pronto">YouTube · pronto</span></div></li>
+      </ol>
+      <p class="otra-serie">¿Tienes ganado? Mira también la serie <a href="/ganadero/">«Ganadero desde cero» con Bartolo</a>.</p>
+    </section>
+
+    <section id="fuentes" class="bloque">
+      <h2>Fuentes</h2>
+      <ul class="fuentes">
+        <li>Blackwell, Bradshaw y Casey (2013), miedo a los ruidos en perros, <i>Applied Animal Behaviour Science</i>: <a href="https://www.bristol.ac.uk/news/2013/9152.html" target="_blank" rel="noopener noreferrer">nota de la Universidad de Bristol</a>.</li>
+        <li>RSPCA, <a href="https://politicalanimal.rspca.org.uk/documents/d/political-animal/rspca-fireworks-briefing-5-" target="_blank" rel="noopener noreferrer">fuegos artificiales y bienestar animal</a>. Dogs Trust, <a href="https://www.dogstrust.org.uk/about-us/research-expertise/fireworks-research" target="_blank" rel="noopener noreferrer">investigación sobre fuegos artificiales</a>.</li>
+        <li>LSU, <a href="https://www.lsu.edu/deafness/HearingRange.html" target="_blank" rel="noopener noreferrer">rangos de audición de perros, gatos y personas</a>.</li>
+        <li>ASPCA, <a href="https://www.aspca.org/news/fireworks-and-your-pet-tips-staying-safe" target="_blank" rel="noopener noreferrer">fuegos artificiales y tu mascota</a> y <a href="https://www.aspca.org/news/four-ways-fourth-july-fireworks-can-harm-our-pets" target="_blank" rel="noopener noreferrer">cuatro maneras en que los fuegos dañan a las mascotas</a>.</li>
+        <li>AAHA, <a href="https://www.aaha.org/resources/stars-stripes-and-safety-july-fourth-pet-safety-tips/" target="_blank" rel="noopener noreferrer">seguridad de las mascotas en fiestas con fuegos</a>. K-State, <a href="https://www.k-state.edu/news/articles/2025/06/fourth-of-july-pet-safety.html" target="_blank" rel="noopener noreferrer">consejos de una veterinaria</a>.</li>
+        <li>Cats Protection, <a href="https://www.cats.org.uk/fireworks-and-bonfire-night" target="_blank" rel="noopener noreferrer">gatos y fuegos artificiales</a>. Battersea, <a href="https://www.battersea.org.uk/pet-advice/cat-advice/cats-and-fireworks" target="_blank" rel="noopener noreferrer">cats and fireworks</a>.</li>
+        <li>Pet Professional Guild, <a href="https://www.petprofessionalguild.com/pet-owners/pets-and-their-people/pets-and-their-people-blog/your-instinct-is-right-you-should-comfort-your-scared-dog/" target="_blank" rel="noopener noreferrer">consolar a un perro asustado</a>.</li>
+        <li>Today's Veterinary Practice, <a href="https://todaysveterinarypractice.com/toxicology/toxicity-of-fireworks-in-dogs/" target="_blank" rel="noopener noreferrer">toxicidad de los fuegos artificiales en perros</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Dibujos propios de la serie. Esta página no reemplaza la consulta con tu veterinario.</p>
+    <p>Material educativo de <a href="https://www.instagram.com/elranchodejuan_jo/" target="_blank" rel="noopener noreferrer">@elranchodejuan_jo</a> · Juan José Bajaña, estudiante de Medicina Veterinaria (UTMACH).</p>
+  </footer>
+
+  <script src="/mascotas/mascotas.js?v=1" defer></script>
+</body>
+</html>
